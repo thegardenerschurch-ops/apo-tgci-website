@@ -1,16 +1,17 @@
 # APO Ministries & The Gardener's Church International (TGCI)
 
-Official static website for **APO Ministries**, **The Gardener's Church International (TGCI)**, and **Gardener's Kinder Academy** in Makurdi, Benue State, Nigeria — *bringing the Total Gospel to the Total Man, from seed to harvest*.
+Official static website for **APO Ministries** and **The Gardener's Church International (TGCI)** in Makurdi, Benue State, Nigeria — *bringing the Total Gospel to the Total Man, from seed to harvest*.
 
 ## Structure
 
-- `index.html` — APO Ministries main landing page (Hero, Editorial Intro, Scroll-Scrubbed Ministry & News Cards, Interactive `R.A.R.E.M.R.` Vision Stage, About APO Profile, Worship/Academy/Support Accordion, and Reveal-Under Footer)
-- `tgci.html` — The Gardener's Church International (Mission, Weekly & Monthly Services, Holy Land Pilgrimage, Church News Updates, and Gardener's Kinder Academy)
-- `music.html` — *Songs of Encouragement* album downloads, SoundCloud, and *Messages from the Garden* archive
-- `contact.html` — Contact form, Makurdi sanctuary details, Donations (UBA Bank Transfer & Paystack), and Newsletter signup
+- `index.html` — APO Ministries landing page (5-row preloader & radial ink reveal, Sticky Hero with optical cursor lens, *Who Is APO?* editorial introduction, Scroll-Scrubbed Botanical Cards, Interactive `R.A.R.E.M.R.` Vision Stage & `HARVEST` Bloom Finale, About APO Profile, *Life in the Garden* Photo Gallery with lightbox, Worship & APO Music Accordion, and Reveal-Under Footer)
+- `tgci.html` — The Gardener's Church International (Mission, Weekly & Monthly Services, Sanctuary & Worship Gallery, and Church News Updates)
+- `music.html` — **APO Music** (*Songs of Encouragement* album MP3 downloads, SoundCloud, and *Messages from the Garden* archive)
+- `contact.html` — Contact form, Makurdi sanctuary location, social channels, and Newsletter signup
+- `signin.html` — Dedicated Member Sign In & Account Portal
 - `css/styles.css` — Responsive design system (`Cormorant` + `Inter`, warm parchment palette)
-- `js/main.js` — Scroll-synced stippled dandelion canvas, sticky card transitions, interactive vision stage, accordions, and reveal-under footer
-- `assets/images/` — Editorial botanical and sanctuary imagery
+- `js/main.js` — GSAP, ScrollTrigger, Lenis smooth scroll, 5-specimen botanical canvas, interactive gallery lightbox, and Member Portal state
+- `assets/images/` — Botanical artwork and authentic church photography in `assets/images/church/`
 
 ## Local Preview
 

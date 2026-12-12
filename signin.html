@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member Sign In — APO Ministries</title>
+  <meta name="description" content="Sign in or create your member account for APO Ministries and The Gardener's Church International (TGCI).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Fixed Frosted Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header__wrapper">
+        <a href="index.html" class="header-logo" data-animated-wordmark>APO MINISTRIES</a>
+
+        <div class="header__right">
+          <nav class="header-nav" aria-label="Main navigation">
+            <a href="tgci.html" class="header-nav__link animated-link">TGCI</a>
+            <a href="music.html" class="header-nav__link animated-link">APO Music</a>
+            <a href="contact.html" class="header-nav__link animated-link">Contact</a>
+          </nav>
+
+          <a href="signin.html" class="header-signin is-active">
+            <span class="header-signin__dot" aria-hidden="true"></span>
+            <span data-signin-label>Sign In</span>
+          </a>
+        </div>
+
+        <button class="header-mobile-btn" type="button" data-mobile-toggle aria-expanded="false" aria-label="Toggle menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fullscreen Mobile Navigation Drawer -->
+  <div class="mobile-drawer" data-mobile-drawer>
+    <ul class="mobile-drawer__list">
+      <li><a href="tgci.html" class="mobile-drawer__link"><span class="mobile-drawer__num">01</span>The Gardener&rsquo;s Church</a></li>
+      <li><a href="music.html" class="mobile-drawer__link"><span class="mobile-drawer__num">02</span>APO Music</a></li>
+      <li><a href="contact.html" class="mobile-drawer__link"><span class="mobile-drawer__num">03</span>Contact</a></li>
+      <li><a href="signin.html" class="mobile-drawer__link"><span class="mobile-drawer__num">04</span>Sign In</a></li>
+    </ul>
+    <div class="mobile-drawer__foot">
+      <a href="mailto:info@apo.com.ng">info@apo.com.ng</a>
+      <span>Behind TSB, Idye, Makurdi, Benue State</span>
+    </div>
+  </div>
+
+  <main class="page-main">
+
+    <section class="auth-section">
+      <div class="container">
+        <div class="auth-shell">
+
+          <!-- Left Visual Narrative -->
+          <div class="auth-visual fade-up">
+            <div class="section-kicker">
+              <svg class="section-kicker__arrow scroll-draw--horizontal" viewBox="0 0 112 12" fill="none" aria-hidden="true">
+                <path d="M0 6H110M110 6L105 1M110 6L105 11" stroke="currentColor" stroke-width="0.9"/>
+              </svg>
+              <span class="section-kicker__text">MEMBER PORTAL</span>
+            </div>
+
+            <div class="auth-visual__frame">
+              <img src="assets/images/church/apo-preaching-pulpit.jpg" alt="Pst. Dr. Mrs. Ada P. Olabode ministering at The Gardener's Church International" class="auth-visual__img">
+            </div>
+
+            <p class="auth-visual__quote">
+              &ldquo;Bringing the Total Gospel to the Total Man — nurturing every soul from seed to harvest.&rdquo;
+            </p>
+          </div>
+
+          <!-- Right Sign In / Register Card -->
+          <div class="auth-card fade-up" data-auth-portal>
+            <div class="auth-tabs" role="tablist">
+              <button type="button" class="auth-tab is-active" data-auth-tab="signin" role="tab" aria-selected="true">Sign In</button>
+              <button type="button" class="auth-tab" data-auth-tab="register" role="tab" aria-selected="false">Create Account</button>
+            </div>
+
+            <!-- Sign In Form -->
+            <form class="editorial-form" data-auth-panel="signin" data-auth-form="signin">
+              <div class="form-field">
+                <label for="signin-email">Email Address</label>
+                <input id="signin-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+              </div>
+
+              <div class="form-field">
+                <label for="signin-password">Password</label>
+                <div class="auth-password-wrap">
+                  <input id="signin-password" name="password" type="password" required autocomplete="current-password" placeholder="Enter your password">
+                  <button type="button" class="auth-toggle-pw" data-toggle-password>Show</button>
+                </div>
+              </div>
+
+              <div class="auth-row-meta">
+                <label class="auth-check">
+                  <input type="checkbox" name="remember" checked>
+                  <span>Keep me signed in</span>
+                </label>
+                <a href="#" class="animated-link" data-forgot-trigger style="color: var(--accent-deep);">Forgot password?</a>
+              </div>
+
+              <div class="auth-actions">
+                <button type="submit" class="circle-button">
+                  <span class="circle-button__ink" aria-hidden="true"></span>
+                  <span class="circle-button__label">
+                    <span class="circle-button__text">Sign In</span>
+                    <span class="circle-button__text" aria-hidden="true">Sign In</span>
+                  </span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Create Account Form -->
+            <form class="editorial-form" data-auth-panel="register" data-auth-form="register" hidden>
+              <div class="form-field">
+                <label for="reg-name">Full Name</label>
+                <input id="reg-name" name="name" type="text" required autocomplete="name" placeholder="Your full name">
+              </div>
+
+              <div class="form-field">
+                <label for="reg-email">Email Address</label>
+                <input id="reg-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+              </div>
+
+              <div class="form-field">
+                <label for="reg-password">Create Password</label>
+                <div class="auth-password-wrap">
+                  <input id="reg-password" name="password" type="password" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters">
+                  <button type="button" class="auth-toggle-pw" data-toggle-password>Show</button>
+                </div>
+              </div>
+
+              <div class="auth-actions">
+                <button type="submit" class="circle-button">
+                  <span class="circle-button__ink" aria-hidden="true"></span>
+                  <span class="circle-button__label">
+                    <span class="circle-button__text">Join Portal</span>
+                    <span class="circle-button__text" aria-hidden="true">Join Portal</span>
+                  </span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Password Reset Form -->
+            <form class="editorial-form" data-auth-panel="reset" data-auth-form="reset" hidden>
+              <p class="editorial-card__text">Enter the email address associated with your APO Ministries member account and we will send you a reset link.</p>
+              <div class="form-field">
+                <label for="reset-email">Email Address</label>
+                <input id="reset-email" name="email" type="email" required placeholder="you@example.com">
+              </div>
+              <div class="auth-actions">
+                <button type="submit" class="btn-outline">Send Reset Link &rarr;</button>
+                <a href="#" class="animated-link" data-back-signin>Back to Sign In</a>
+              </div>
+              <p class="form-feedback" aria-live="polite"></p>
+            </form>
+
+            <!-- Active Member Signed-In State -->
+            <div class="auth-member-card" data-member-panel hidden>
+              <span class="auth-member-badge">Signed in to APO Ministries</span>
+              <h2 class="editorial-card__title" data-member-name>Member</h2>
+              <p class="editorial-card__text">
+                Welcome back, <strong data-member-email></strong>. Explore worship releases in APO Music, upcoming TGCI gatherings, or send a prayer request anytime.
+              </p>
+              <div class="auth-member-links">
+                <a href="music.html" class="btn-outline">APO Music &rarr;</a>
+                <a href="tgci.html" class="btn-outline">TGCI Gatherings &rarr;</a>
+                <button type="button" class="btn-outline" data-signout-btn>Sign Out</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="footer-placeholder" aria-hidden="true"></div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <a href="index.html" class="footer__title" data-animated-wordmark>APO MINISTRIES</a>
+
+        <nav class="footer__nav" aria-label="Footer navigation">
+          <a href="tgci.html" class="animated-link">TGCI</a>
+          <a href="music.html" class="animated-link">APO Music</a>
+          <a href="contact.html" class="animated-link">Contact</a>
+          <a href="signin.html" class="animated-link is-active">Sign In</a>
+        </nav>
+
+        <div class="footer__contact">
+          <a href="mailto:info@apo.com.ng" class="animated-link">email: info@apo.com.ng</a>
+          <span>Behind TSB, Idye, Makurdi, Benue State</span>
+        </div>
+
+        <div class="footer__socials" aria-label="Social links">
+          <a href="https://www.youtube.com/channel/UCTbC6MWXqQJ-X9iQ2UdhAzA" target="_blank" rel="noopener" class="animated-link">YouTube</a>
+          <a href="https://soundcloud.com/user-267460392" target="_blank" rel="noopener" class="animated-link">SoundCloud</a>
+          <a href="https://www.instagram.com/adangelcosmetic/?hl=en" target="_blank" rel="noopener" class="animated-link">Instagram</a>
+          <a href="https://twitter.com/AdangelCosmetic" target="_blank" rel="noopener" class="animated-link">Twitter</a>
+          <a href="https://www.pinterest.com/thegardenerschurch/" target="_blank" rel="noopener" class="animated-link">Pinterest</a>
+        </div>
+
+        <div class="footer-bottom">
+          <span class="footer-bottom__left">&copy; 2026 APO Ministries. All Rights Reserved.</span>
+          <span class="footer-bottom__center">The Gardener&rsquo;s Church Int&rsquo;l</span>
+          <span class="footer-bottom__right"><a href="http://apostores.com/adangel" target="_blank" rel="noopener" class="animated-link">Adangel</a></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

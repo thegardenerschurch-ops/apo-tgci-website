@@ -96,6 +96,10 @@ button {
   cursor: pointer;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .page-main {
   position: relative;
   z-index: 2;
@@ -130,8 +134,14 @@ button {
   white-space: nowrap;
 }
 
+@property --ink-radius {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
 /* ==========================================================================
-   1. 5-Row Letter-Grid Preloader with Brand Convergence & Ink Reveal
+   1. 5-Row Letter-Grid Preloader with Brand Convergence & Radial Ink Reveal
    ========================================================================== */
 .page-loader {
   position: fixed;
@@ -143,9 +153,6 @@ button {
   justify-content: center;
   overflow: hidden;
   pointer-events: auto;
-  --ink-radius: 0%;
-  -webkit-mask-image: radial-gradient(circle at 48% 52%, transparent var(--ink-radius), #000 calc(var(--ink-radius) + 12%));
-  mask-image: radial-gradient(circle at 48% 52%, transparent var(--ink-radius), #000 calc(var(--ink-radius) + 12%));
 }
 
 .page-loader.is-non-blocking {
@@ -159,12 +166,12 @@ button {
 .page-loader__grid {
   width: 100%;
   height: 100%;
-  padding: 46rem 56rem;
+  padding: clamp(28px, 4vh, 52px) clamp(24px, 4vw, 64px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   font-family: var(--font-serif);
-  font-size: 74rem;
+  font-size: clamp(24px, 3.6vw, 58px);
   font-weight: 400;
   line-height: 1;
   text-transform: uppercase;
@@ -181,12 +188,13 @@ button {
 
 .page-loader__row--brand {
   justify-content: center;
+  flex-wrap: nowrap;
 }
 
 .page-loader__mask {
   display: inline-block;
   overflow: hidden;
-  line-height: 1.04;
+  line-height: 1.08;
 }
 
 .page-loader__glyph {
@@ -200,14 +208,15 @@ button {
   justify-content: center;
   overflow: hidden;
   white-space: nowrap;
+  gap: 0.14em;
 }
 
 .page-loader__gap--mid {
-  width: 3.1em;
+  width: 2.3em;
 }
 
 .page-loader__gap--trail {
-  width: 2.1em;
+  width: 1.3em;
 }
 
 .page-loader__brand-word {
@@ -356,7 +365,7 @@ button {
   display: flex;
   align-items: center;
   gap: 64rem;
-  margin-right: 130rem;
+  margin-right: 96rem;
 }
 
 .header-nav__link {
@@ -368,27 +377,40 @@ button {
   color: var(--ink);
 }
 
-.header-switcher {
-  display: flex;
+.header-signin {
+  display: inline-flex;
   align-items: center;
   gap: 10rem;
-}
-
-.header-switcher__btn {
+  padding: 9rem 22rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
   font-family: var(--font-sans);
-  font-size: 12rem;
+  font-size: 12.5rem;
   font-weight: 400;
-  line-height: 1;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink);
+  transition: background-color 0.45s var(--ease-editorial), border-color 0.45s ease, color 0.35s ease;
 }
 
-.header-switcher__sep {
-  width: 20rem;
-  height: 1px;
-  background-color: var(--ink);
-  display: inline-block;
+.header-signin:hover,
+.header-signin.is-active {
+  background-color: var(--accent-deep);
+  border-color: var(--accent-deep);
+  color: var(--white);
+}
+
+.header-signin__dot {
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  background-color: var(--accent);
+  transition: background-color 0.35s ease;
+}
+
+.header-signin:hover .header-signin__dot,
+.header-signin.is-active .header-signin__dot {
+  background-color: var(--white);
 }
 
 .header-mobile-btn {
@@ -1615,7 +1637,7 @@ button {
   font-size: 15rem;
 }
 
-.donation-box {
+.feature-box {
   padding: 24rem 28rem;
   background-color: var(--bg-surface);
   border-left: 2px solid var(--accent);
@@ -1961,6 +1983,336 @@ button {
 }
 
 /* ==========================================================================
+   Editorial Photo Gallery & Lightbox (Authentic Church & Ministry Photos)
+   ========================================================================== */
+.gallery-section {
+  position: relative;
+  z-index: 6;
+  background-color: var(--bg-surface);
+  padding: 150rem 0;
+}
+
+.gallery-intro {
+  max-width: 620rem;
+  margin-top: 38rem;
+  font-size: 17.5rem;
+  line-height: 1.56;
+  color: var(--ink-secondary);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 34rem;
+  margin-top: 84rem;
+  align-items: start;
+}
+
+.gallery-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16rem;
+  cursor: pointer;
+}
+
+.gallery-card--wide { grid-column: span 7; }
+.gallery-card--tall { grid-column: span 5; }
+.gallery-card--half { grid-column: span 6; }
+.gallery-card--third { grid-column: span 4; }
+
+.gallery-card__frame {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-surface-2);
+  aspect-ratio: 4 / 3;
+}
+
+.gallery-card--tall .gallery-card__frame {
+  aspect-ratio: 4 / 4.2;
+}
+
+.gallery-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 16%;
+  transition: transform 1.05s var(--ease-editorial), filter 0.6s ease;
+  will-change: transform;
+}
+
+.gallery-card__img--pulpit {
+  object-position: 36% 14%;
+}
+
+.gallery-card__img--crop-banner {
+  /* Anchored top-center so the authentic worship moment fills the frame above the flyer footer */
+  object-position: center 4%;
+  transform-origin: center top;
+  transform: scale(1.22);
+}
+
+.gallery-card:hover .gallery-card__img {
+  transform: scale(1.05);
+}
+
+.gallery-card:hover .gallery-card__img--crop-banner {
+  transform: scale(1.27);
+}
+
+.gallery-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16rem;
+  padding-top: 6rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.gallery-card__caption {
+  font-family: var(--font-serif);
+  font-size: 22rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.gallery-card__tag {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15rem;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* Fullscreen Editorial Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background-color: rgba(20, 32, 34, 0.92);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease-editorial), visibility 0.45s var(--ease-editorial);
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 28rem;
+  right: 36rem;
+  font-family: var(--font-serif);
+  font-size: 20rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bg-page);
+  padding: 8rem 16rem;
+  border: 1px solid rgba(250, 245, 238, 0.28);
+  transition: background-color 0.3s ease;
+}
+
+.lightbox__close:hover {
+  background-color: rgba(250, 245, 238, 0.14);
+}
+
+.lightbox__img {
+  max-width: min(1100px, 88vw);
+  max-height: 74vh;
+  object-fit: contain;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+
+.lightbox__bar {
+  margin-top: 24rem;
+  display: flex;
+  align-items: center;
+  gap: 36rem;
+  color: var(--bg-page);
+}
+
+.lightbox__caption {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 22rem;
+  color: var(--bg-page);
+}
+
+.lightbox__nav {
+  font-family: var(--font-sans);
+  font-size: 13rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--border-warm);
+  padding: 6rem 14rem;
+  border: 1px solid rgba(205, 184, 174, 0.35);
+}
+
+.lightbox__nav:hover {
+  background-color: var(--accent-deep);
+  color: var(--white);
+}
+
+/* ==========================================================================
+   User Sign-In / Member Portal (signin.html)
+   ========================================================================== */
+.auth-section {
+  min-height: 100vh;
+  padding: 180rem 0 140rem;
+  background-color: var(--bg-hero);
+  display: flex;
+  align-items: center;
+}
+
+.auth-shell {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 100rem;
+  align-items: center;
+}
+
+.auth-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 28rem;
+}
+
+.auth-visual__frame {
+  overflow: hidden;
+  aspect-ratio: 4 / 4.4;
+  background-color: var(--bg-surface-2);
+}
+
+.auth-visual__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 36% 16%;
+}
+
+.auth-visual__quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 24rem;
+  line-height: 1.38;
+  color: var(--accent-deep);
+}
+
+.auth-card {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  padding: 64rem 60rem;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 36rem;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 16rem;
+  margin-bottom: 42rem;
+}
+
+.auth-tab {
+  font-family: var(--font-serif);
+  font-size: 30rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  padding-bottom: 8rem;
+  border-bottom: 1px solid transparent;
+  transition: color 0.35s ease, border-color 0.35s ease;
+}
+
+.auth-tab.is-active,
+.auth-tab:hover {
+  color: var(--accent-deep);
+  border-bottom-color: var(--accent-deep);
+}
+
+.auth-password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.auth-password-wrap input {
+  padding-right: 68rem;
+}
+
+.auth-toggle-pw {
+  position: absolute;
+  right: 0;
+  font-size: 12.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.auth-row-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rem;
+  font-size: 14.5rem;
+  color: var(--ink-secondary);
+}
+
+.auth-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10rem;
+  cursor: pointer;
+}
+
+.auth-check input {
+  width: 15rem;
+  height: 15rem;
+  accent-color: var(--accent-deep);
+}
+
+.auth-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24rem;
+  margin-top: 10rem;
+}
+
+.auth-member-card {
+  display: flex;
+  flex-direction: column;
+  gap: 22rem;
+}
+
+.auth-member-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 17rem;
+  color: var(--accent-deep);
+}
+
+.auth-member-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rem;
+  margin-top: 12rem;
+}
+
+/* ==========================================================================
    Section 6: Reveal-Under Footer with Scroll-Scrubbed Parallax & Unblur
    ========================================================================== */
 .footer-placeholder {
@@ -2156,7 +2508,14 @@ button {
   .subhero { padding: 130px 0 72px; }
   .subhero__title { font-size: 40px; }
   .editorial-band { padding: 80px 0; }
-  .editorial-grid, .editorial-grid--2, .editorial-grid--4, .split-editorial { grid-template-columns: 1fr; gap: 40px; margin-top: 48px; }
+  .editorial-grid, .editorial-grid--2, .editorial-grid--4, .split-editorial, .auth-shell { grid-template-columns: 1fr; gap: 40px; margin-top: 48px; }
+  .gallery-grid { grid-template-columns: 1fr; gap: 32px; margin-top: 44px; }
+  .gallery-card--wide, .gallery-card--tall, .gallery-card--half, .gallery-card--third { grid-column: span 1; }
+  .auth-section { padding: 120px 0 80px; }
+  .auth-card { padding: 36px 24px; }
+  .auth-tab { font-size: 24px; }
+  .lightbox { padding: 20px; }
+  .lightbox__bar { flex-direction: column; gap: 14px; }
   .track-item { grid-template-columns: 44px 1fr; gap: 12px; }
   .track-item__action { grid-column: 2; }
   .months-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }

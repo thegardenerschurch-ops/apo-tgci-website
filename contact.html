@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact, Newsletter &amp; Donations — APO Ministries</title>
-  <meta name="description" content="Contact APO Ministries and The Gardener's Church International in Makurdi, subscribe to our newsletter, or support the ministry via bank transfer or Paystack.">
+  <title>Contact Us — APO Ministries</title>
+  <meta name="description" content="Contact APO Ministries and The Gardener's Church International in Makurdi, send a prayer request, or subscribe to our newsletter.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
@@ -21,16 +21,14 @@
         <div class="header__right">
           <nav class="header-nav" aria-label="Main navigation">
             <a href="tgci.html" class="header-nav__link animated-link">TGCI</a>
-            <a href="music.html" class="header-nav__link animated-link">Music &amp; Media</a>
-            <a href="tgci.html#academy" class="header-nav__link animated-link">Academy</a>
+            <a href="music.html" class="header-nav__link animated-link">APO Music</a>
             <a href="contact.html" class="header-nav__link animated-link is-active">Contact</a>
           </nav>
 
-          <div class="header-switcher" aria-label="Ministry branches">
-            <a href="index.html" class="header-switcher__btn animated-link is-active">APO</a>
-            <span class="header-switcher__sep" aria-hidden="true"></span>
-            <a href="tgci.html" class="header-switcher__btn animated-link">TGCI</a>
-          </div>
+          <a href="signin.html" class="header-signin">
+            <span class="header-signin__dot" aria-hidden="true"></span>
+            <span data-signin-label>Sign In</span>
+          </a>
         </div>
 
         <button class="header-mobile-btn" type="button" data-mobile-toggle aria-expanded="false" aria-label="Toggle menu">Menu</button>
@@ -41,15 +39,15 @@
   <!-- Fullscreen Mobile Navigation Drawer -->
   <div class="mobile-drawer" data-mobile-drawer>
     <ul class="mobile-drawer__list">
-      <li><a href="index.html" class="mobile-drawer__link"><span class="mobile-drawer__num">01</span>APO Ministries</a></li>
-      <li><a href="tgci.html" class="mobile-drawer__link"><span class="mobile-drawer__num">02</span>The Gardener&rsquo;s Church</a></li>
-      <li><a href="music.html" class="mobile-drawer__link"><span class="mobile-drawer__num">03</span>Music &amp; Messages</a></li>
-      <li><a href="contact.html" class="mobile-drawer__link"><span class="mobile-drawer__num">04</span>Contact &amp; Giving</a></li>
+      <li><a href="tgci.html" class="mobile-drawer__link"><span class="mobile-drawer__num">01</span>The Gardener&rsquo;s Church</a></li>
+      <li><a href="music.html" class="mobile-drawer__link"><span class="mobile-drawer__num">02</span>APO Music</a></li>
+      <li><a href="contact.html" class="mobile-drawer__link"><span class="mobile-drawer__num">03</span>Contact</a></li>
+      <li><a href="signin.html" class="mobile-drawer__link"><span class="mobile-drawer__num">04</span>Sign In</a></li>
     </ul>
     <div class="mobile-drawer__foot">
-      <a href="contact.html#donations" class="mobile-drawer__cta">Support APO Ministries &rarr;</a>
+      <a href="signin.html" class="mobile-drawer__cta">Member Portal Sign In &rarr;</a>
       <a href="mailto:info@apo.com.ng">info@apo.com.ng</a>
-      <span>+234 (0) 802 314 7293</span>
+      <span>Behind TSB, Idye, Makurdi, Benue State</span>
     </div>
   </div>
 
@@ -58,9 +56,9 @@
     <section class="subhero">
       <div class="container">
         <p class="subhero__kicker">Share your thoughts with us</p>
-        <h1 class="subhero__title">CONTACT &amp; PARTNERSHIP</h1>
+        <h1 class="subhero__title">CONTACT US</h1>
         <p class="subhero__lead">
-          Reach out for prayer, Faith Clinic appointments, Gardener&rsquo;s Kinder Academy admissions, Holy Land Pilgrimage bookings, or to partner with APO Ministries.
+          Reach out for prayer, Faith Clinic appointments, APO Music and book enquiries, or to connect with The Gardener&rsquo;s Church International in Makurdi.
         </p>
       </div>
     </section>
@@ -72,7 +70,7 @@
           <svg class="section-kicker__arrow scroll-draw--horizontal" viewBox="0 0 112 12" fill="none" aria-hidden="true">
             <path d="M0 6H110M110 6L105 1M110 6L105 11" stroke="currentColor" stroke-width="0.9"/>
           </svg>
-          <span class="section-kicker__text">CONTACT US</span>
+          <span class="section-kicker__text">GET IN TOUCH</span>
         </div>
 
         <div class="split-editorial fade-up" style="align-items: start;">
@@ -88,18 +86,12 @@
             </div>
 
             <div class="form-field">
-              <label for="contact-phone">Phone Number</label>
-              <input id="contact-phone" name="phone" type="tel" placeholder="+234 (0) ...">
-            </div>
-
-            <div class="form-field">
               <label for="contact-topic">Subject</label>
               <select id="contact-topic" name="topic">
                 <option value="general">General Enquiry / Prayer Request</option>
-                <option value="academy">Gardener&rsquo;s Kinder Academy Admissions</option>
-                <option value="pilgrimage">Holy Land Pilgrimage Booking</option>
-                <option value="album">Album / Book Order</option>
-                <option value="partnership">Ministry Partnership</option>
+                <option value="faith-clinic">Faith Clinic &amp; Pastoral Counselling</option>
+                <option value="music">APO Music / Book Enquiry</option>
+                <option value="wec">Women Equipped Conference (WEC)</option>
               </select>
             </div>
 
@@ -126,18 +118,16 @@
               <span class="editorial-card__num">Location</span>
               <h3 class="editorial-card__title">MAKURDI SANCTUARY</h3>
               <p class="editorial-card__text">
-                The Gardener&rsquo;s Church International &amp; Gardener&rsquo;s Kinder Academy<br>
+                The Gardener&rsquo;s Church International<br>
                 Behind Teaching Service Board (TSB), Idye, Makurdi, Benue State, Nigeria.
               </p>
             </div>
 
             <div class="editorial-card" style="padding-top: 24rem;">
-              <span class="editorial-card__num">Direct Lines</span>
-              <h3 class="editorial-card__title">EMAIL &amp; TELEPHONE</h3>
+              <span class="editorial-card__num">Direct Email</span>
+              <h3 class="editorial-card__title">WRITE TO US</h3>
               <p class="editorial-card__text">
-                Email: <a href="mailto:info@apo.com.ng" class="animated-link" style="color: var(--accent-deep);">info@apo.com.ng</a><br>
-                Primary Line: +234 (0) 802 314 7293<br>
-                Pilgrimage Line: +234 (0) 803 437 3342
+                Email: <a href="mailto:info@apo.com.ng" class="animated-link" style="color: var(--accent-deep);">info@apo.com.ng</a>
               </p>
             </div>
 
@@ -145,9 +135,8 @@
               <span class="editorial-card__num">Follow Us</span>
               <h3 class="editorial-card__title">SOCIAL CHANNELS</h3>
               <p class="editorial-card__text" style="display: flex; flex-wrap: wrap; gap: 18rem;">
-                <a href="https://www.facebook.com/pages/thegardenerschurchinerntional" target="_blank" rel="noopener" class="animated-link">Facebook (TGCI)</a>
-                <a href="https://www.facebook.com/pages/adangel" target="_blank" rel="noopener" class="animated-link">Facebook (Adangel)</a>
                 <a href="https://www.youtube.com/channel/UCTbC6MWXqQJ-X9iQ2UdhAzA" target="_blank" rel="noopener" class="animated-link">YouTube</a>
+                <a href="https://soundcloud.com/user-267460392" target="_blank" rel="noopener" class="animated-link">SoundCloud</a>
                 <a href="https://www.instagram.com/adangelcosmetic/?hl=en" target="_blank" rel="noopener" class="animated-link">Instagram</a>
                 <a href="https://twitter.com/AdangelCosmetic" target="_blank" rel="noopener" class="animated-link">Twitter</a>
                 <a href="https://www.pinterest.com/thegardenerschurch/" target="_blank" rel="noopener" class="animated-link">Pinterest</a>
@@ -158,55 +147,8 @@
       </div>
     </section>
 
-    <!-- Donations & Giving -->
-    <section class="editorial-band editorial-band--alt" id="donations">
-      <div class="container">
-        <div class="section-kicker fade-up">
-          <svg class="section-kicker__arrow scroll-draw--horizontal" viewBox="0 0 112 12" fill="none" aria-hidden="true">
-            <path d="M0 6H110M110 6L105 1M110 6L105 11" stroke="currentColor" stroke-width="0.9"/>
-          </svg>
-          <span class="section-kicker__text">DONATIONS &amp; GIVING</span>
-          <span class="section-kicker__note">(Support APO Ministries)</span>
-        </div>
-
-        <div class="editorial-grid editorial-grid--2">
-          <article class="donation-box" style="padding: 48rem 44rem; background-color: var(--bg-page); gap: 16rem;">
-            <span class="editorial-card__num">Option 01 &middot; Mobile / Bank Transfer</span>
-            <h3 class="editorial-card__title">DIRECT BANK TRANSFER</h3>
-            <p class="editorial-card__text">
-              Support APO Ministries directly via mobile or bank transfer using the official account details below:
-            </p>
-            <p class="editorial-card__text" style="font-size: 19rem; color: var(--ink);">
-              <strong>Account Number:</strong> 1005985794<br>
-              <strong>Bank:</strong> UBA (United Bank for Africa)<br>
-              <strong>Account Name:</strong> APO Ministries
-            </p>
-          </article>
-
-          <article class="donation-box" style="padding: 48rem 44rem; background-color: var(--bg-page); gap: 16rem; justify-content: space-between;">
-            <div>
-              <span class="editorial-card__num">Option 02 &middot; Online Card Payment</span>
-              <h3 class="editorial-card__title" style="margin-top: 12rem;">GIVE VIA PAYSTACK</h3>
-              <p class="editorial-card__text" style="margin-top: 16rem;">
-                Payments can also be made safely online by card (<strong>Mastercard, Visa, or Verve</strong>) through our verified Paystack portal.
-              </p>
-            </div>
-            <div style="margin-top: 24rem;">
-              <a href="https://paystack.com/pay/sfwuk3yutt" target="_blank" rel="noopener" class="circle-button">
-                <span class="circle-button__ink" aria-hidden="true"></span>
-                <span class="circle-button__label">
-                  <span class="circle-button__text">Give Online</span>
-                  <span class="circle-button__text" aria-hidden="true">Give Online</span>
-                </span>
-              </a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- Newsletter Subscription -->
-    <section class="editorial-band" id="newsletter">
+    <section class="editorial-band editorial-band--alt" id="newsletter">
       <div class="container">
         <div class="editorial-intro" style="padding: 20rem 0;">
           <h2 class="editorial-intro__title fade-up" style="margin-bottom: 24rem;">
@@ -237,24 +179,23 @@
         <a href="index.html" class="footer__title" data-animated-wordmark>APO MINISTRIES</a>
 
         <nav class="footer__nav" aria-label="Footer navigation">
-          <a href="index.html" class="animated-link">APO Home</a>
           <a href="tgci.html" class="animated-link">TGCI</a>
-          <a href="music.html" class="animated-link">Music &amp; Media</a>
-          <a href="tgci.html#academy" class="animated-link">Kinder Academy</a>
-          <a href="contact.html#donations" class="animated-link">Donations</a>
+          <a href="music.html" class="animated-link">APO Music</a>
           <a href="contact.html" class="animated-link is-active">Contact</a>
+          <a href="signin.html" class="animated-link">Sign In</a>
         </nav>
 
         <div class="footer__contact">
           <a href="mailto:info@apo.com.ng" class="animated-link">email: info@apo.com.ng</a>
-          <span>+234 (0) 802 314 7293 &nbsp;&middot;&nbsp; Behind TSB, Idye, Makurdi, Benue State</span>
+          <span>Behind TSB, Idye, Makurdi, Benue State</span>
         </div>
 
         <div class="footer__socials" aria-label="Social links">
-          <a href="https://www.facebook.com/pages/thegardenerschurchinerntional" target="_blank" rel="noopener" class="animated-link">Facebook (TGCI)</a>
           <a href="https://www.youtube.com/channel/UCTbC6MWXqQJ-X9iQ2UdhAzA" target="_blank" rel="noopener" class="animated-link">YouTube</a>
           <a href="https://soundcloud.com/user-267460392" target="_blank" rel="noopener" class="animated-link">SoundCloud</a>
           <a href="https://www.instagram.com/adangelcosmetic/?hl=en" target="_blank" rel="noopener" class="animated-link">Instagram</a>
+          <a href="https://twitter.com/AdangelCosmetic" target="_blank" rel="noopener" class="animated-link">Twitter</a>
+          <a href="https://www.pinterest.com/thegardenerschurch/" target="_blank" rel="noopener" class="animated-link">Pinterest</a>
         </div>
 
         <div class="footer-bottom">

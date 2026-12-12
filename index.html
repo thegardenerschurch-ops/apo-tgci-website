@@ -12,7 +12,7 @@
 </head>
 <body>
 
-  <!-- 5-Row Letter-Grid Preloader with Brand Convergence & Radial Ink Reveal -->
+  <!-- 5-Row Letter-Grid Preloader with Brand Convergence & 60fps Radial Ink Reveal -->
   <div class="page-loader" aria-hidden="true">
     <div class="page-loader__grid">
       <div class="page-loader__row">
@@ -99,16 +99,14 @@
         <div class="header__right">
           <nav class="header-nav" aria-label="Main navigation">
             <a href="tgci.html" class="header-nav__link animated-link">TGCI</a>
-            <a href="music.html" class="header-nav__link animated-link">Music &amp; Media</a>
-            <a href="tgci.html#academy" class="header-nav__link animated-link">Academy</a>
+            <a href="music.html" class="header-nav__link animated-link">APO Music</a>
             <a href="contact.html" class="header-nav__link animated-link">Contact</a>
           </nav>
 
-          <div class="header-switcher" aria-label="Ministry branches">
-            <a href="index.html" class="header-switcher__btn animated-link is-active">APO</a>
-            <span class="header-switcher__sep" aria-hidden="true"></span>
-            <a href="tgci.html" class="header-switcher__btn animated-link">TGCI</a>
-          </div>
+          <a href="signin.html" class="header-signin">
+            <span class="header-signin__dot" aria-hidden="true"></span>
+            <span data-signin-label>Sign In</span>
+          </a>
         </div>
 
         <button class="header-mobile-btn" type="button" data-mobile-toggle aria-expanded="false" aria-label="Toggle menu">Menu</button>
@@ -119,15 +117,15 @@
   <!-- Fullscreen Mobile Navigation Drawer -->
   <div class="mobile-drawer" data-mobile-drawer>
     <ul class="mobile-drawer__list">
-      <li><a href="index.html" class="mobile-drawer__link"><span class="mobile-drawer__num">01</span>APO Ministries</a></li>
-      <li><a href="tgci.html" class="mobile-drawer__link"><span class="mobile-drawer__num">02</span>The Gardener&rsquo;s Church</a></li>
-      <li><a href="music.html" class="mobile-drawer__link"><span class="mobile-drawer__num">03</span>Music &amp; Messages</a></li>
-      <li><a href="contact.html" class="mobile-drawer__link"><span class="mobile-drawer__num">04</span>Contact &amp; Giving</a></li>
+      <li><a href="tgci.html" class="mobile-drawer__link"><span class="mobile-drawer__num">01</span>The Gardener&rsquo;s Church</a></li>
+      <li><a href="music.html" class="mobile-drawer__link"><span class="mobile-drawer__num">02</span>APO Music</a></li>
+      <li><a href="contact.html" class="mobile-drawer__link"><span class="mobile-drawer__num">03</span>Contact</a></li>
+      <li><a href="signin.html" class="mobile-drawer__link"><span class="mobile-drawer__num">04</span>Sign In</a></li>
     </ul>
     <div class="mobile-drawer__foot">
-      <a href="contact.html#donations" class="mobile-drawer__cta">Support APO Ministries &rarr;</a>
+      <a href="signin.html" class="mobile-drawer__cta">Member Portal Sign In &rarr;</a>
       <a href="mailto:info@apo.com.ng">info@apo.com.ng</a>
-      <span>+234 (0) 802 314 7293</span>
+      <span>Behind TSB, Idye, Makurdi, Benue State</span>
     </div>
   </div>
 
@@ -161,31 +159,31 @@
       </div>
     </section>
 
-    <!-- Section 2: Botanical Story (Editorial Intro + 5 Continuous Scrubbed Cards) -->
+    <!-- Section 2: Botanical Story (Who Is APO? + 5 Continuous Scrubbed Cards) -->
     <div class="dandelion-story">
       <div class="dandelion-story__canvas-wrap">
         <canvas id="dandelionCanvas" class="dandelion-story__canvas" aria-hidden="true"></canvas>
       </div>
 
-      <!-- 2a. Editorial Intro -->
-      <section class="editorial-intro">
+      <!-- 2a. Who Is APO? (Immediately following "from seed to harvest.") -->
+      <section class="editorial-intro" id="who-is-apo">
         <div class="container">
           <h2 class="editorial-intro__title" data-scrub-heading>
-            THE GARDENER&rsquo;S CHURCH INTERNATIONAL
-            <span class="editorial-intro__title-accent">FROM SEED TO HARVEST</span>
+            WHO IS APO?
+            <span class="editorial-intro__title-accent">PST. DR. MRS. ADA P. OLABODE</span>
           </h2>
 
           <div class="editorial-intro__wrapper">
             <p class="editorial-intro__text">
-              The Gardener&rsquo;s Church International of the Kingdom of the Holy Ghost Churches &amp; Ministries is an end-time ministry with the vision of bringing the Total Gospel to the Total Man — from seed to harvest.
+              <strong>Pst. Dr. Mrs. Ada P. Olabode (APO)</strong> is a Medical Doctor by training and a Pastor by calling — Senior Pastor of The Gardener&rsquo;s Church International (TGCI), rooted behind the Teaching Service Board, Idye, Makurdi, Benue State.
             </p>
             <div class="editorial-intro__divider scroll-draw--vertical" aria-hidden="true"></div>
             <p class="editorial-intro__text">
-              A divine vision received by Pst. Dr. T. S. Olabode &amp; Pst. Dr. Mrs. Ada P. Olabode, rooted behind the Teaching Service Board, Idye, Makurdi, Benue State.
+              An anointed worshipper, songwriter, author of <em>Battles in a Woman&rsquo;s Life</em> and many other books, and CEO of TOMPHIL Enterprises — together with Pst. Dr. T. S. Olabode, she received the vision of bringing the Total Gospel to the Total Man, from seed to harvest.
             </p>
             <div class="editorial-intro__divider scroll-draw--vertical" aria-hidden="true"></div>
             <p class="editorial-intro__text">
-              Our mission is to nurture souls through the divine care of the Holy Spirit — watering, manuring, weeding, and pruning — preparing every life for lasting fruitfulness and harvest.
+              <strong>APO Ministries</strong> is an end-time ministry touching lives across Nigeria by sharing the living Word of God, hosting crusades, gifting materials, equipping people with life-coping skills, and providing free medical services.
             </p>
           </div>
         </div>
@@ -235,7 +233,7 @@
                 <div class="cards-card__meta">
                   <span class="cards-card__rule" aria-hidden="true"></span>
                   <span class="cards-card__author">
-                    <a href="music.html" class="animated-link">Listen &amp; Download Album &rarr;</a> &nbsp;&middot;&nbsp; Order: +234 (0) 802 314 7293
+                    <a href="music.html" class="animated-link">Explore APO Music &rarr;</a>
                   </span>
                 </div>
               </article>
@@ -249,7 +247,7 @@
                 <div class="cards-card__meta">
                   <span class="cards-card__rule" aria-hidden="true"></span>
                   <span class="cards-card__author">
-                    Book Launch &nbsp;&middot;&nbsp; Reserve your copy: +234 (0) 802 314 7293
+                    Book Launch &nbsp;&middot;&nbsp; <a href="contact.html" class="animated-link">Enquire About Copies &rarr;</a>
                   </span>
                 </div>
               </article>
@@ -270,14 +268,14 @@
 
               <!-- Card 04 -->
               <article class="cards-card">
-                <h3 class="cards-card__title">A TRIP TO THE HOLY LAND</h3>
+                <h3 class="cards-card__title">THE GARDENER&rsquo;S CHURCH</h3>
                 <p class="cards-card__quote">
-                  &ldquo;In association with the Nigeria Pilgrim Commission — journey to Jerusalem for spiritual revival, personal and group retreats, baptism at the River Jordan, and the Jerusalem Pilgrim (JP) experience.&rdquo;
+                  &ldquo;Nurturing souls from seed to harvest through the divine care of the Holy Spirit — watering, manuring, weeding, and pruning every believer for lasting fruitfulness.&rdquo;
                 </p>
                 <div class="cards-card__meta">
                   <span class="cards-card__rule" aria-hidden="true"></span>
                   <span class="cards-card__author">
-                    <a href="tgci.html#pilgrimage" class="animated-link">Pilgrimage Details &amp; Booking &rarr;</a>
+                    <a href="tgci.html" class="animated-link">Explore TGCI Services &amp; Gatherings &rarr;</a>
                   </span>
                 </div>
               </article>
@@ -291,7 +289,7 @@
                 <div class="cards-card__meta">
                   <span class="cards-card__rule" aria-hidden="true"></span>
                   <span class="cards-card__author">
-                    <a href="http://apostores.com/adangel" target="_blank" rel="noopener" class="animated-link">Visit Adangel Store &rarr;</a> &nbsp;&middot;&nbsp; <a href="contact.html#donations" class="animated-link">Support Ministry</a>
+                    <a href="http://apostores.com/adangel" target="_blank" rel="noopener" class="animated-link">Visit Adangel Store &rarr;</a>
                   </span>
                 </div>
               </article>
@@ -415,7 +413,7 @@
             data-kicker="Pillar No. 4"
             data-title="EMPOWERING GENERATIONS"
             data-lead="EMPOWERING MEN FOR MAXIMAL GENERATIONAL IMPACT."
-            data-copy="Raising spiritually and academically seasoned leaders from childhood through Gardener’s Kinder Academy and ongoing mentorship.|Equipping men and women across Nigeria with leadership, vocational skills, and purpose that outlives a single generation."
+            data-copy="Raising spiritually seasoned leaders through discipleship, teaching, and ongoing mentorship across every stage of life.|Equipping men and women across Nigeria with leadership, life-coping skills, and purpose that outlives a single generation."
           >
             <span class="want__ghost-letter">E</span>
             <span class="want__desire-meta">
@@ -482,7 +480,7 @@
       </div>
     </section>
 
-    <!-- Section 4: About APO Profile -->
+    <!-- Section 4: About APO Profile (Authentic Pulpit Photograph) -->
     <section class="profile" id="about">
       <div class="container">
         <div class="profile__header fade-up">
@@ -496,7 +494,7 @@
 
         <div class="profile__top fade-up">
           <div class="profile__portrait-wrap">
-            <img src="assets/images/ministry-sanctuary.jpg" alt="Open Scripture, olive branch, and ceramic vessel in warm morning light" class="profile__portrait">
+            <img src="assets/images/church/apo-preaching-pulpit.jpg" alt="Pst. Dr. Mrs. Ada P. Olabode preaching at the pulpit of The Gardener's Church International" class="profile__portrait" style="object-position: 36% 14%;">
           </div>
           <h2 class="profile__name">PST. DR. ADA P. OLABODE</h2>
           <p class="profile__subtitle">Medical Doctor by Training &middot; Pastor by Calling</p>
@@ -529,11 +527,7 @@
                   <span>The Gardener&rsquo;s Church International — Behind TSB, Idye, Makurdi</span>
                 </div>
                 <div class="profile__row">
-                  <span class="profile__row-key">Academy</span>
-                  <span>Gardener&rsquo;s Kinder Academy — Pre-school &amp; Primary Christian Education</span>
-                </div>
-                <div class="profile__row">
-                  <span class="profile__row-key">Music</span>
+                  <span class="profile__row-key">APO Music</span>
                   <span><em>Songs of Encouragement</em> Album, SoundCloud &amp; Big Think Music</span>
                 </div>
                 <div class="profile__row">
@@ -557,14 +551,103 @@
       </div>
     </section>
 
-    <!-- Section 5: Worship, Academy & Support Accordion -->
+    <!-- Section 4b: Editorial Photo Gallery (Authentic TGCI & APO Ministry Moments) -->
+    <section class="gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-kicker fade-up">
+          <svg class="section-kicker__arrow scroll-draw--horizontal" viewBox="0 0 112 12" fill="none" aria-hidden="true">
+            <path d="M0 6H110M110 6L105 1M110 6L105 11" stroke="currentColor" stroke-width="0.9"/>
+          </svg>
+          <span class="section-kicker__text">LIFE IN THE GARDEN</span>
+          <span class="section-kicker__note">(Ministry &amp; Worship Moments)</span>
+        </div>
+
+        <p class="gallery-intro fade-up">
+          Glimpses of worship, the preached Word, prayer, and warm fellowship across The Gardener&rsquo;s Church International and APO Ministries in Makurdi. Select any photograph to view in full screen.
+        </p>
+
+        <div class="gallery-grid">
+          <figure class="gallery-card gallery-card--wide fade-up" tabindex="0" data-gallery-item data-caption="Ministering the Word — Pst. Dr. Mrs. Ada P. Olabode at The Gardener’s Church International">
+            <div class="gallery-card__frame">
+              <img src="assets/images/church/apo-preaching-pulpit.jpg" alt="Pst. Dr. Mrs. Ada P. Olabode preaching at the pulpit" class="gallery-card__img gallery-card__img--pulpit" loading="lazy">
+            </div>
+            <figcaption class="gallery-card__meta">
+              <span class="gallery-card__caption">Ministering the Word</span>
+              <span class="gallery-card__tag">TGCI Pulpit</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card gallery-card--tall fade-up" tabindex="0" data-gallery-item data-caption="Sunday Outreach Worship & Prayer at The Gardener’s Church International">
+            <div class="gallery-card__frame">
+              <img src="assets/images/church/tgci-outreach-worship-1.jpg" alt="Congregation member worshipping with raised hands during Sunday service" class="gallery-card__img gallery-card__img--crop-banner" loading="lazy">
+            </div>
+            <figcaption class="gallery-card__meta">
+              <span class="gallery-card__caption">Heartfelt Worship</span>
+              <span class="gallery-card__tag">Sunday Service</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card gallery-card--third fade-up" tabindex="0" data-gallery-item data-caption="Teaching the Living Scriptures — Keeping Godly Standard at TGCI">
+            <div class="gallery-card__frame">
+              <img src="assets/images/church/apo-ministering.jpg" alt="Pst. Dr. Mrs. Ada P. Olabode teaching from the Bible at TGCI" class="gallery-card__img" loading="lazy">
+            </div>
+            <figcaption class="gallery-card__meta">
+              <span class="gallery-card__caption">Teaching the Word</span>
+              <span class="gallery-card__tag">Sanctuary</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card gallery-card--third fade-up" tabindex="0" data-gallery-item data-caption="Times of Refreshing & Intercession during Sunday Outreach Service">
+            <div class="gallery-card__frame">
+              <img src="assets/images/church/tgci-outreach-worship-2.jpg" alt="Members lifting hands in prayer and intercession at TGCI" class="gallery-card__img gallery-card__img--crop-banner" loading="lazy">
+            </div>
+            <figcaption class="gallery-card__meta">
+              <span class="gallery-card__caption">Moments of Prayer</span>
+              <span class="gallery-card__tag">Intercession</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card gallery-card--third fade-up" tabindex="0" data-gallery-item data-caption="Fellowship in the Sanctuary at The Gardener’s Church International">
+            <div class="gallery-card__frame">
+              <img src="assets/images/church/tgci-congregation-1.jpg" alt="Church members seated in joyful fellowship during service" class="gallery-card__img" loading="lazy">
+            </div>
+            <figcaption class="gallery-card__meta">
+              <span class="gallery-card__caption">Joyful Fellowship</span>
+              <span class="gallery-card__tag">Congregation</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card gallery-card--half fade-up" tabindex="0" data-gallery-item data-caption="Women’s Prayer & Fellowship Gathering — APO Ministries & TGCI">
+            <div class="gallery-card__frame">
+              <img src="assets/images/church/tgci-women-fellowship.jpg" alt="Women of the congregation gathered together in fellowship" class="gallery-card__img" loading="lazy">
+            </div>
+            <figcaption class="gallery-card__meta">
+              <span class="gallery-card__caption">Women&rsquo;s Fellowship</span>
+              <span class="gallery-card__tag">Community</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card gallery-card--half fade-up" tabindex="0" data-gallery-item data-caption="Pst. Dr. T. S. Olabode & Pst. Dr. Mrs. Ada P. Olabode — Visionaries of TGCI">
+            <div class="gallery-card__frame">
+              <img src="assets/images/church/tgci-pastors-cover.jpg" alt="Pst. Dr. T. S. Olabode and Pst. Dr. Mrs. Ada P. Olabode" class="gallery-card__img" style="object-position: 82% 24%;" loading="lazy">
+            </div>
+            <figcaption class="gallery-card__meta">
+              <span class="gallery-card__caption">Pastoral Leadership</span>
+              <span class="gallery-card__tag">Pst. Dr. &amp; Pst. Mrs. Olabode</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Worship & APO Music Accordion -->
     <section class="expect" id="services">
       <div class="container">
         <div class="section-kicker fade-up">
           <svg class="section-kicker__arrow scroll-draw--horizontal" viewBox="0 0 112 12" fill="none" aria-hidden="true">
             <path d="M0 6H110M110 6L105 1M110 6L105 11" stroke="currentColor" stroke-width="0.9"/>
           </svg>
-          <span class="section-kicker__text">WORSHIP, ACADEMY &amp; SUPPORT</span>
+          <span class="section-kicker__text">WORSHIP &amp; APO MUSIC</span>
         </div>
 
         <div class="expect-accordion" data-accordion>
@@ -603,32 +686,9 @@
             </div>
           </div>
 
-          <!-- Item 2: Gardener's Kinder Academy -->
+          <!-- Item 2: Songs of Encouragement -->
           <div class="expect-accordion__item">
-            <button type="button" class="expect-accordion__trigger" aria-expanded="false">GARDENER&rsquo;S KINDER ACADEMY</button>
-            <div class="expect-accordion__body">
-              <div class="expect-accordion__inner">
-                <div class="expect-accordion__content">
-                  <p>
-                    <strong>Our Vision:</strong> To raise spiritually and academically seasoned, sound-minded, visionary, innovative, and practical world leaders.
-                  </p>
-                  <p>
-                    Admissions are open for <strong>Kinder, Foundation, and Primary 1&ndash;5</strong> (Morning and Evening sessions), featuring Christian-based education, vocational and skills training, computer and music programmes, and leadership mentoring.
-                  </p>
-                  <p>
-                    Located behind the Teaching Service Board, Makurdi. Forms are available on the school premises &middot; Enquiries: <strong>+234 (0) 802 314 7293</strong>.
-                  </p>
-                  <p>
-                    <a href="tgci.html#academy" class="animated-link" style="color: var(--accent-deep);">Explore Gardener&rsquo;s Kinder Academy &rarr;</a>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Item 3: Songs of Encouragement -->
-          <div class="expect-accordion__item">
-            <button type="button" class="expect-accordion__trigger" aria-expanded="false">SONGS OF ENCOURAGEMENT</button>
+            <button type="button" class="expect-accordion__trigger" aria-expanded="false">APO MUSIC: SONGS OF ENCOURAGEMENT</button>
             <div class="expect-accordion__body">
               <div class="expect-accordion__inner">
                 <div class="expect-accordion__content">
@@ -647,23 +707,17 @@
             </div>
           </div>
 
-          <!-- Item 4: Donations & Partnership -->
+          <!-- Item 3: Member Portal -->
           <div class="expect-accordion__item">
-            <button type="button" class="expect-accordion__trigger" aria-expanded="false">DONATIONS &amp; PARTNERSHIP</button>
+            <button type="button" class="expect-accordion__trigger" aria-expanded="false">MEMBER PORTAL &amp; SIGN IN</button>
             <div class="expect-accordion__body">
               <div class="expect-accordion__inner">
                 <div class="expect-accordion__content">
                   <p>
-                    Support APO Ministries in bringing the Total Gospel, free medical outreach, and life-coping empowerment across the nation.
+                    Sign in to the APO Ministries &amp; TGCI Member Portal to access ministry updates, connect with the church family, and stay updated on upcoming gatherings and new APO Music releases.
                   </p>
-                  <div class="donation-box">
-                    <span><strong>Bank Transfer:</strong> UBA (United Bank for Africa)</span>
-                    <span><strong>Account Number:</strong> 1005985794</span>
-                    <span><strong>Account Name:</strong> APO Ministries</span>
-                  </div>
                   <p>
-                    Card payments (Mastercard, Visa, or Verve) can be completed securely online via our
-                    <a href="https://paystack.com/pay/sfwuk3yutt" target="_blank" rel="noopener" class="animated-link" style="color: var(--accent-deep); font-weight: 500;">Paystack Giving Portal &rarr;</a>
+                    <a href="signin.html" class="animated-link" style="color: var(--accent-deep);">Open User Sign In &rarr;</a>
                   </p>
                 </div>
               </div>
@@ -686,21 +740,18 @@
         <a href="index.html" class="footer__title" data-animated-wordmark>APO MINISTRIES</a>
 
         <nav class="footer__nav" aria-label="Footer navigation">
-          <a href="index.html" class="animated-link is-active">APO Home</a>
           <a href="tgci.html" class="animated-link">TGCI</a>
-          <a href="music.html" class="animated-link">Music &amp; Media</a>
-          <a href="tgci.html#academy" class="animated-link">Kinder Academy</a>
-          <a href="contact.html#donations" class="animated-link">Donations</a>
+          <a href="music.html" class="animated-link">APO Music</a>
           <a href="contact.html" class="animated-link">Contact</a>
+          <a href="signin.html" class="animated-link">Sign In</a>
         </nav>
 
         <div class="footer__contact">
           <a href="mailto:info@apo.com.ng" class="animated-link">email: info@apo.com.ng</a>
-          <span>+234 (0) 802 314 7293 &nbsp;&middot;&nbsp; Behind TSB, Idye, Makurdi, Benue State</span>
+          <span>Behind TSB, Idye, Makurdi, Benue State</span>
         </div>
 
         <div class="footer__socials" aria-label="Social links">
-          <a href="https://www.facebook.com/pages/thegardenerschurchinerntional" target="_blank" rel="noopener" class="animated-link">Facebook (TGCI)</a>
           <a href="https://www.youtube.com/channel/UCTbC6MWXqQJ-X9iQ2UdhAzA" target="_blank" rel="noopener" class="animated-link">YouTube</a>
           <a href="https://soundcloud.com/user-267460392" target="_blank" rel="noopener" class="animated-link">SoundCloud</a>
           <a href="https://www.instagram.com/adangelcosmetic/?hl=en" target="_blank" rel="noopener" class="animated-link">Instagram</a>

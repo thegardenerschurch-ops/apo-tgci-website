@@ -112,8 +112,7 @@
       return;
     }
 
-    const skip = prefersReduced || !hasGSAP || sessionStorage.getItem('apo_loader_played') === '1';
-    if (skip) {
+    if (prefersReduced || !hasGSAP) {
       loader.classList.add('is-done');
       if (heroEntranceCallback) heroEntranceCallback();
       return;
@@ -130,87 +129,106 @@
 
     gsap.set([...randomGlyphs, ...brandGlyphs], { autoAlpha: 0, xPercent: -120 });
 
-    const tl = gsap.timeline({
-      onComplete: () => {
-        sessionStorage.setItem('apo_loader_played', '1');
-        loader.classList.add('is-done');
-        document.body.style.overflow = '';
-        if (lenis) lenis.start();
-        if (hasScrollTrigger) window.ScrollTrigger.refresh();
-      },
-    });
+    const inkState = { radius: -14 };
+    const applyInkMask = (r) => {
+      if (r <= -13.5) {
+        loader.style.webkitMaskImage = 'none';
+        loader.style.maskImage = 'none';
+        return;
+      }
+      const inner = Math.max(0, r);
+      const outer = Math.max(0.1, r + 14);
+      const grad = `radial-gradient(circle at 50% 50%, transparent ${inner.toFixed(2)}%, #000 ${outer.toFixed(2)}%)`;
+      loader.style.webkitMaskImage = grad;
+      loader.style.maskImage = grad;
+    };
+    applyInkMask(-14);
 
-    // 1. Random grid glyphs slide in
+    let heroTriggered = false;
+    const finishLoader = () => {
+      if (!heroTriggered) {
+        heroTriggered = true;
+        if (heroEntranceCallback) heroEntranceCallback();
+      }
+      loader.classList.add('is-done');
+      document.body.style.overflow = '';
+      if (lenis) lenis.start();
+      if (hasScrollTrigger) window.ScrollTrigger.refresh();
+    };
+
+    const tl = gsap.timeline({ onComplete: finishLoader });
+
+    // 1. Random grid glyphs slide in horizontally from left mask
     tl.to(randomGlyphs, {
       xPercent: 0,
       autoAlpha: 1,
-      duration: 0.72,
+      duration: 0.78,
       ease: 'power2.out',
-      stagger: { amount: 0.48, from: 'random' },
-    }, 0.05);
+      stagger: { amount: 0.45, from: 'random' },
+    }, 0.06);
 
-    // 2. Brand glyphs (APO MINISTRIES) slide in
+    // 2. Center brand glyphs (APO MINISTRIES) slide in crisply
     tl.to(brandGlyphs, {
       xPercent: 0,
       autoAlpha: 1,
-      duration: 0.72,
+      duration: 0.8,
       ease: 'power2.out',
-      stagger: 0.028,
-    }, 0.18);
+      stagger: 0.032,
+    }, 0.22);
 
-    // 3. Random letters dim softly to parchment gray
+    // 3. Random letters dim softly to pale parchment grey
     tl.to(randomGlyphs, {
-      color: '#dfd8d1',
+      color: '#ded6ce',
       duration: 0.55,
       ease: 'sine.inOut',
-      stagger: { amount: 0.45, from: 'random' },
-    }, '+=0.15');
+      stagger: { amount: 0.42, from: 'random' },
+    }, '+=0.18');
 
-    // 4. Exit random glyphs right & converge APO MINISTRIES
-    tl.addLabel('converge', '+=0.08');
+    // 4. Random glyphs exit right while mid & trail gaps collapse so APO MINISTRIES converges
+    tl.addLabel('converge', '+=0.12');
     tl.to(randomGlyphs, {
       xPercent: 120,
       autoAlpha: 0,
-      duration: 0.75,
+      duration: 0.8,
       ease: 'power2.inOut',
-      stagger: { amount: 0.22, from: 'random' },
+      stagger: { amount: 0.24, from: 'random' },
     }, 'converge');
 
     if (gapMid) {
-      tl.to(gapMid, { width: '0.45em', duration: 0.8, ease: 'power2.inOut' }, 'converge');
+      tl.to(gapMid, { width: '0.42em', duration: 0.85, ease: 'power2.inOut' }, 'converge');
     }
     if (gapTrail) {
-      tl.to(gapTrail, { width: '0px', duration: 0.8, ease: 'power2.inOut' }, 'converge');
+      tl.to(gapTrail, { width: '0px', duration: 0.85, ease: 'power2.inOut' }, 'converge');
     }
 
-    // 5. Brand exits right
+    // 5. Hold converged APO MINISTRIES briefly, then exit right
     tl.to(brandGlyphs, {
       xPercent: 120,
       autoAlpha: 0,
-      duration: 0.65,
+      duration: 0.68,
       ease: 'power2.inOut',
-      stagger: 0.018,
-    }, '+=0.28');
+      stagger: 0.02,
+    }, '+=0.34');
 
-    // 6. Organic Radial Ink Reveal opening onto the Hero
+    // 6. Smooth 60fps Radial Ink Reveal parting directly into the blooming Hero
     tl.add(() => {
       loader.classList.add('is-non-blocking');
       document.body.style.overflow = '';
       if (lenis) lenis.start();
     });
 
-    let heroTriggered = false;
-    tl.to(loader, {
-      '--ink-radius': '125%',
-      duration: 1.45,
+    tl.to(inkState, {
+      radius: 135,
+      duration: 1.5,
       ease: 'sine.inOut',
       onUpdate: function () {
-        if (!heroTriggered && this.progress() >= 0.2) {
+        applyInkMask(inkState.radius);
+        if (!heroTriggered && this.progress() >= 0.16) {
           heroTriggered = true;
           if (heroEntranceCallback) heroEntranceCallback();
         }
       },
-    }, '-=0.18');
+    }, '-=0.14');
   }
 
   /* ------------------------------------------------------------------------
@@ -707,7 +725,7 @@
       );
     });
 
-    // Scrubbed Portrait & Academy Image Parallax (scale 1.2, yPercent -8 -> +8)
+    // Scrubbed Portrait & Editorial Image Parallax (scale 1.18, yPercent -8 -> +8)
     document.querySelectorAll('.profile__portrait, .split-editorial__img').forEach((img) => {
       gsap.fromTo(
         img,
@@ -1767,6 +1785,210 @@
   }
 
   /* ------------------------------------------------------------------------
+     14. Editorial Photo Gallery Lightbox
+     ------------------------------------------------------------------------ */
+  function initGalleryLightbox() {
+    const cards = Array.from(document.querySelectorAll('[data-gallery-item]'));
+    if (!cards.length) return;
+
+    const lb = document.createElement('div');
+    lb.className = 'lightbox';
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-label', 'Photo viewer');
+    lb.innerHTML = `
+      <button type="button" class="lightbox__close" data-lb-close>Close</button>
+      <img class="lightbox__img" src="" alt="">
+      <div class="lightbox__bar">
+        <button type="button" class="lightbox__nav" data-lb-prev>&larr; Prev</button>
+        <span class="lightbox__caption"></span>
+        <button type="button" class="lightbox__nav" data-lb-next>Next &rarr;</button>
+      </div>
+    `;
+    document.body.appendChild(lb);
+
+    const imgEl = lb.querySelector('.lightbox__img');
+    const capEl = lb.querySelector('.lightbox__caption');
+    let current = 0;
+
+    const show = (idx) => {
+      current = (idx + cards.length) % cards.length;
+      const card = cards[current];
+      const img = card.querySelector('img');
+      imgEl.src = img.getAttribute('src');
+      imgEl.alt = img.getAttribute('alt') || '';
+      capEl.textContent = card.dataset.caption || img.alt || '';
+    };
+
+    const open = (idx) => {
+      show(idx);
+      lb.classList.add('is-open');
+      if (lenis) lenis.stop();
+      document.body.style.overflow = 'hidden';
+    };
+
+    const close = () => {
+      lb.classList.remove('is-open');
+      if (lenis) lenis.start();
+      document.body.style.overflow = '';
+    };
+
+    cards.forEach((card, i) => {
+      card.addEventListener('click', () => open(i));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          open(i);
+        }
+      });
+    });
+
+    lb.querySelector('[data-lb-close]').addEventListener('click', close);
+    lb.querySelector('[data-lb-prev]').addEventListener('click', () => show(current - 1));
+    lb.querySelector('[data-lb-next]').addEventListener('click', () => show(current + 1));
+    lb.addEventListener('click', (e) => {
+      if (e.target === lb) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!lb.classList.contains('is-open')) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowRight') show(current + 1);
+      else if (e.key === 'ArrowLeft') show(current - 1);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     15. User Sign-In / Member Portal (signin.html + header indicator)
+     ------------------------------------------------------------------------ */
+  function initAuthPortal() {
+    const STORAGE_KEY = 'apo_member_session';
+
+    const getUser = () => {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      } catch {
+        return null;
+      }
+    };
+
+    // Update header Sign In badge across all pages if signed in
+    const syncHeaderBadge = () => {
+      const user = getUser();
+      document.querySelectorAll('[data-signin-label]').forEach((el) => {
+        el.textContent = user ? user.name.split(' ')[0] : 'Sign In';
+      });
+    };
+    syncHeaderBadge();
+
+    const portal = document.querySelector('[data-auth-portal]');
+    if (!portal) return;
+
+    const tabs = Array.from(portal.querySelectorAll('[data-auth-tab]'));
+    const panels = Array.from(portal.querySelectorAll('[data-auth-panel]'));
+    const authTabsWrap = portal.querySelector('.auth-tabs');
+    const memberPanel = portal.querySelector('[data-member-panel]');
+    const memberNameEl = portal.querySelector('[data-member-name]');
+    const memberEmailEl = portal.querySelector('[data-member-email]');
+
+    const switchTab = (name) => {
+      tabs.forEach((t) => {
+        const active = t.dataset.authTab === name;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach((p) => {
+        p.hidden = p.dataset.authPanel !== name;
+      });
+    };
+
+    const renderSession = () => {
+      const user = getUser();
+      if (user && memberPanel) {
+        if (authTabsWrap) authTabsWrap.hidden = true;
+        panels.forEach((p) => (p.hidden = true));
+        memberPanel.hidden = false;
+        if (memberNameEl) memberNameEl.textContent = user.name;
+        if (memberEmailEl) memberEmailEl.textContent = user.email;
+      } else {
+        if (authTabsWrap) authTabsWrap.hidden = false;
+        if (memberPanel) memberPanel.hidden = true;
+        switchTab('signin');
+      }
+      syncHeaderBadge();
+    };
+
+    tabs.forEach((t) => t.addEventListener('click', () => switchTab(t.dataset.authTab)));
+
+    portal.querySelectorAll('[data-toggle-password]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const input = btn.previousElementSibling;
+        if (!input) return;
+        const isPw = input.type === 'password';
+        input.type = isPw ? 'text' : 'password';
+        btn.textContent = isPw ? 'Hide' : 'Show';
+      });
+    });
+
+    const forgotLink = portal.querySelector('[data-forgot-trigger]');
+    if (forgotLink) {
+      forgotLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        switchTab('reset');
+      });
+    }
+
+    const backToSignIn = portal.querySelector('[data-back-signin]');
+    if (backToSignIn) {
+      backToSignIn.addEventListener('click', (e) => {
+        e.preventDefault();
+        switchTab('signin');
+      });
+    }
+
+    const signInForm = portal.querySelector('[data-auth-form="signin"]');
+    if (signInForm) {
+      signInForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = signInForm.querySelector('[name="email"]').value.trim();
+        const fallbackName = email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ name: fallbackName || 'Member', email }));
+        renderSession();
+      });
+    }
+
+    const registerForm = portal.querySelector('[data-auth-form="register"]');
+    if (registerForm) {
+      registerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = registerForm.querySelector('[name="name"]').value.trim();
+        const email = registerForm.querySelector('[name="email"]').value.trim();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ name: name || 'Member', email }));
+        renderSession();
+      });
+    }
+
+    const resetForm = portal.querySelector('[data-auth-form="reset"]');
+    if (resetForm) {
+      resetForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fb = resetForm.querySelector('.form-feedback');
+        if (fb) fb.textContent = 'If an account matches that email, a password reset link has been sent.';
+        resetForm.reset();
+      });
+    }
+
+    const signOutBtn = portal.querySelector('[data-signout-btn]');
+    if (signOutBtn) {
+      signOutBtn.addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        renderSession();
+      });
+    }
+
+    renderSession();
+  }
+
+  /* ------------------------------------------------------------------------
      Boot Sequence
      ------------------------------------------------------------------------ */
   document.addEventListener('DOMContentLoaded', () => {
@@ -1775,7 +1997,7 @@
     initMobileMenu();
     initMagneticCircleButtons();
     initHero();
-    initPreloader(); // kicks off heroEntranceCallback when ink reveal crosses 20%
+    initPreloader(); // kicks off heroEntranceCallback when ink reveal crosses 16%
     initScrollChoreography();
     initBotanicalStoryAndCards();
     initVisionStage();
@@ -1784,5 +2006,7 @@
     initRevealFooter();
     initArchiveTabs();
     initForms();
+    initGalleryLightbox();
+    initAuthPortal();
   });
 })();
