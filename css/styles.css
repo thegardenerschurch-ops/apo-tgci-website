@@ -2003,9 +2003,10 @@ button {
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  gap: 34rem;
+  column-gap: 34rem;
+  row-gap: 54rem;
   margin-top: 84rem;
-  align-items: start;
+  align-items: stretch;
 }
 
 .gallery-card {
@@ -2017,7 +2018,7 @@ button {
 }
 
 .gallery-card--wide { grid-column: span 7; }
-.gallery-card--tall { grid-column: span 5; }
+.gallery-card--side { grid-column: span 5; }
 .gallery-card--half { grid-column: span 6; }
 .gallery-card--third { grid-column: span 4; }
 
@@ -2025,39 +2026,45 @@ button {
   position: relative;
   overflow: hidden;
   background-color: var(--bg-surface-2);
-  aspect-ratio: 4 / 3;
+  width: 100%;
+  height: 460rem;
 }
 
-.gallery-card--tall .gallery-card__frame {
-  aspect-ratio: 4 / 4.2;
+.gallery-card--third .gallery-card__frame {
+  height: 365rem;
+}
+
+.gallery-card--row-bottom .gallery-card__frame {
+  height: 440rem;
 }
 
 .gallery-card__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 16%;
-  transition: transform 1.05s var(--ease-editorial), filter 0.6s ease;
+  object-position: center 18%;
+  transition: transform 0.95s var(--ease-editorial), filter 0.55s ease;
   will-change: transform;
 }
 
 .gallery-card__img--pulpit {
-  object-position: 36% 14%;
+  object-position: 39% 18%;
 }
 
-.gallery-card__img--crop-banner {
-  /* Anchored top-center so the authentic worship moment fills the frame above the flyer footer */
-  object-position: center 4%;
-  transform-origin: center top;
-  transform: scale(1.22);
+.gallery-card__img--top {
+  object-position: center 10%;
+}
+
+.gallery-card__img--center {
+  object-position: center center;
+}
+
+.gallery-card__img--pastors {
+  object-position: center 16%;
 }
 
 .gallery-card:hover .gallery-card__img {
-  transform: scale(1.05);
-}
-
-.gallery-card:hover .gallery-card__img--crop-banner {
-  transform: scale(1.27);
+  transform: scale(1.04);
 }
 
 .gallery-card__meta {
@@ -2190,7 +2197,7 @@ button {
 
 .auth-visual__frame {
   overflow: hidden;
-  aspect-ratio: 4 / 4.4;
+  aspect-ratio: 4 / 3.2;
   background-color: var(--bg-surface-2);
 }
 
@@ -2198,7 +2205,7 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 36% 16%;
+  object-position: 39% 18%;
 }
 
 .auth-visual__quote {
@@ -2510,7 +2517,10 @@ button {
   .editorial-band { padding: 80px 0; }
   .editorial-grid, .editorial-grid--2, .editorial-grid--4, .split-editorial, .auth-shell { grid-template-columns: 1fr; gap: 40px; margin-top: 48px; }
   .gallery-grid { grid-template-columns: 1fr; gap: 32px; margin-top: 44px; }
-  .gallery-card--wide, .gallery-card--tall, .gallery-card--half, .gallery-card--third { grid-column: span 1; }
+  .gallery-card--wide, .gallery-card--side, .gallery-card--half, .gallery-card--third { grid-column: span 1; }
+  .gallery-card__frame,
+  .gallery-card--third .gallery-card__frame,
+  .gallery-card--row-bottom .gallery-card__frame { height: auto; aspect-ratio: 4 / 3; }
   .auth-section { padding: 120px 0 80px; }
   .auth-card { padding: 36px 24px; }
   .auth-tab { font-size: 24px; }

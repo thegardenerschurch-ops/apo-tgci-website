@@ -725,14 +725,14 @@
       );
     });
 
-    // Scrubbed Portrait & Editorial Image Parallax (scale 1.18, yPercent -8 -> +8)
+    // Scrubbed Portrait & Editorial Image Parallax (gentle scale 1.08 so heads & faces stay cleanly framed)
     document.querySelectorAll('.profile__portrait, .split-editorial__img').forEach((img) => {
       gsap.fromTo(
         img,
-        { scale: 1.18, yPercent: -8 },
+        { scale: 1.08, yPercent: -4 },
         {
-          scale: 1.18,
-          yPercent: 8,
+          scale: 1.08,
+          yPercent: 4,
           ease: 'none',
           scrollTrigger: {
             trigger: img.parentElement,
