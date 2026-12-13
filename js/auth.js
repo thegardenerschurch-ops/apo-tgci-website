@@ -145,6 +145,38 @@
     }
   }
 
+  function savePendingProfile(profile) {
+    try {
+      const hasValues = profile && (profile.full_name || profile.date_of_birth || profile.location);
+      if (hasValues) {
+        sessionStorage.setItem('apo_pending_profile', JSON.stringify(profile));
+      }
+    } catch (_) {}
+  }
+
+  function readSignupDetails(formEl) {
+    if (!formEl) return {};
+    const name = formEl.querySelector('[name="name"]')?.value?.trim() || '';
+    const dob = formEl.querySelector('[name="dob"]')?.value?.trim() || '';
+    const location = formEl.querySelector('[name="location"]')?.value?.trim() || '';
+    const bdayInput = formEl.querySelector('[name="birthdayCelebration"]');
+    const birthdayOptIn = bdayInput ? Boolean(bdayInput.checked) : true;
+    const out = { birthday_celebration_opt_in: birthdayOptIn };
+    if (name) out.full_name = name;
+    if (dob) out.date_of_birth = dob;
+    if (location) out.location = location;
+    return out;
+  }
+
+  window.__apoAuthHelpers = {
+    getClient,
+    getDisplayName,
+    getInitials,
+    syncHeaderBadges,
+    setStatus,
+    setBusy,
+  };
+
   function initSupabaseAuth() {
     const sb = getClient();
     if (!sb) return;
@@ -172,6 +204,8 @@
 
     if (!portal) return;
 
+    const authShell = document.querySelector('[data-auth-shell]');
+    const authVisual = document.querySelector('[data-auth-visual]');
     const tabsWrap = portal.querySelector('.auth-tabs');
     const tabs = Array.from(portal.querySelectorAll('[data-auth-tab]'));
     const panels = Array.from(portal.querySelectorAll('[data-auth-panel]'));
@@ -183,6 +217,7 @@
     const passkeyListEl = portal.querySelector('[data-passkey-list]');
     const passkeyStatusEl = portal.querySelector('[data-passkey-status]');
     const passkeyOnboardingEl = portal.querySelector('[data-passkey-onboarding]');
+    const statPasskeysEl = portal.querySelector('[data-stat-passkeys]');
     const registerPasskeyBtns = Array.from(portal.querySelectorAll('[data-register-passkey]'));
     const globalFeedback = portal.querySelector('[data-auth-feedback]');
 
@@ -224,6 +259,7 @@
       }
 
       const items = Array.isArray(data) ? data : data?.passkeys || [];
+      if (statPasskeysEl) statPasskeysEl.textContent = String(items.length);
       if (passkeyOnboardingEl) {
         if (items.length > 0) {
           passkeyOnboardingEl.hidden = true;
@@ -267,6 +303,8 @@
 
     function renderPortalState(user) {
       if (user && memberPanel) {
+        if (authShell) authShell.classList.add('auth-shell--signed-in');
+        if (authVisual) authVisual.hidden = true;
         if (tabsWrap) tabsWrap.hidden = true;
         panels.forEach((p) => (p.hidden = true));
         memberPanel.hidden = false;
@@ -290,10 +328,16 @@
         }
 
         loadUserPasskeys();
+        window.__apoCurrentUser = user;
+        window.dispatchEvent(new CustomEvent('apo:auth-changed', { detail: { user, supabase: sb } }));
       } else {
+        if (authShell) authShell.classList.remove('auth-shell--signed-in');
+        if (authVisual) authVisual.hidden = false;
         if (tabsWrap) tabsWrap.hidden = false;
         if (memberPanel) memberPanel.hidden = true;
         switchTab('signin');
+        window.__apoCurrentUser = null;
+        window.dispatchEvent(new CustomEvent('apo:auth-changed', { detail: { user: null, supabase: sb } }));
       }
     }
 
@@ -365,6 +409,10 @@
         setStatus(globalFeedback, '', false);
         const wantsPasskey = btn.dataset.googleAuth === 'passkey';
         setPendingPasskeySetup(wantsPasskey);
+        if (wantsPasskey) {
+          const pkForm = portal.querySelector('[data-auth-form="passkey-signup"]');
+          savePendingProfile(readSignupDetails(pkForm));
+        }
         setBusy(btn, true, 'Redirecting to Google...');
         const { error } = await sb.auth.signInWithOAuth({
           provider: 'google',
@@ -457,26 +505,27 @@
       });
     }
 
-    // 5. EMAIL & PASSWORD SIGN UP (with optional Passkey setup step)
+    // 5. EMAIL & PASSWORD SIGN UP (with Profile details + optional Passkey setup step)
     const registerForm = portal.querySelector('[data-auth-form="register"]');
     if (registerForm) {
       registerForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         setStatus(globalFeedback, '', false);
-        const name = registerForm.querySelector('[name="name"]').value.trim();
         const email = registerForm.querySelector('[name="email"]').value.trim();
         const password = registerForm.querySelector('[name="password"]').value;
         const setupPasskey = Boolean(registerForm.querySelector('[name="setupPasskey"]')?.checked);
+        const details = readSignupDetails(registerForm);
         const submitBtn = registerForm.querySelector('button[type="submit"]');
 
         setPendingPasskeySetup(setupPasskey);
+        savePendingProfile(details);
         setBusy(submitBtn, true);
         const { data, error } = await sb.auth.signUp({
           email,
           password,
           options: {
             emailRedirectTo: getRedirectUrl(setupPasskey),
-            data: { full_name: name },
+            data: details,
           },
         });
         setBusy(submitBtn, false);
@@ -499,24 +548,25 @@
       });
     }
 
-    // 5B. PASSWORDLESS EMAIL + PASSKEY ACCOUNT CREATION
+    // 5B. PASSWORDLESS EMAIL + PASSKEY ACCOUNT CREATION (with Name, DOB + Birthday Celebration, Location)
     const passkeySignupForm = portal.querySelector('[data-auth-form="passkey-signup"]');
     if (passkeySignupForm) {
       passkeySignupForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         setStatus(globalFeedback, '', false);
-        const name = passkeySignupForm.querySelector('[name="name"]').value.trim();
         const email = passkeySignupForm.querySelector('[name="email"]').value.trim();
+        const details = readSignupDetails(passkeySignupForm);
         const submitBtn = passkeySignupForm.querySelector('button[type="submit"]');
 
         setPendingPasskeySetup(true);
+        savePendingProfile(details);
         setBusy(submitBtn, true, 'Sending verification link...');
         const { error } = await sb.auth.signInWithOtp({
           email,
           options: {
             shouldCreateUser: true,
             emailRedirectTo: getRedirectUrl(true),
-            data: { full_name: name },
+            data: details,
           },
         });
         setBusy(submitBtn, false);

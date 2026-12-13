@@ -2650,6 +2650,762 @@ button {
 }
 
 /* ==========================================================================
+   Full Member Portal Dashboard (Signed-In State + Profile Details Forms)
+   ========================================================================== */
+.auth-shell--signed-in {
+  grid-template-columns: 1fr;
+}
+
+.auth-shell--signed-in .auth-card {
+  padding: 52rem 54rem;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22rem;
+}
+
+.auth-birthday-opt {
+  align-items: flex-start;
+  padding: 14rem 16rem;
+  background-color: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  font-size: 13.5rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+  margin-top: -10rem;
+}
+
+.auth-birthday-opt input {
+  margin-top: 3rem;
+  flex-shrink: 0;
+}
+
+.auth-divider--compact {
+  margin: 4rem 0;
+  width: 100%;
+}
+
+.editorial-form--compact {
+  gap: 22rem;
+}
+
+.editorial-form select {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-hairline);
+  padding: 10rem 0;
+  font-family: var(--font-sans);
+  font-size: 16rem;
+  color: var(--ink);
+  outline: none;
+  cursor: pointer;
+}
+
+.editorial-form select:focus {
+  border-bottom-color: var(--accent-deep);
+}
+
+.member-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 28rem;
+}
+
+.member-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24rem;
+  flex-wrap: wrap;
+  padding-bottom: 26rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.member-hero__identity {
+  display: flex;
+  align-items: center;
+  gap: 22rem;
+}
+
+.auth-member-avatar--lg {
+  width: 78rem;
+  height: 78rem;
+  font-size: 30rem;
+}
+
+.auth-member-avatar--xl {
+  width: 104rem;
+  height: 104rem;
+  font-size: 38rem;
+}
+
+.member-hero__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+.member-hero__name {
+  font-family: var(--font-serif);
+  font-size: 38rem;
+  font-weight: 500;
+  line-height: 1.08;
+  color: var(--ink);
+}
+
+.member-hero__sub {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10rem;
+  font-size: 14.5rem;
+  color: var(--ink-secondary);
+}
+
+.member-hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 14rem;
+  flex-wrap: wrap;
+}
+
+/* Birthday Reminder & Celebration Banner */
+.birthday-banner {
+  display: flex;
+  align-items: center;
+  gap: 18rem;
+  padding: 18rem 24rem;
+  background-color: var(--bg-hero);
+  border: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.birthday-banner--today {
+  background-color: #f6eadf;
+  border-color: var(--accent-deep);
+}
+
+.birthday-banner__icon {
+  font-size: 22rem;
+  color: var(--accent-deep);
+  flex-shrink: 0;
+}
+
+.birthday-banner__body {
+  flex: 1;
+  min-width: 220rem;
+}
+
+.birthday-banner__kicker {
+  display: block;
+  font-size: 11rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+  font-weight: 500;
+  margin-bottom: 4rem;
+}
+
+.birthday-banner__text {
+  font-size: 15rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* Quick Stats */
+.member-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16rem;
+}
+
+.member-stat {
+  text-align: left;
+  padding: 18rem 20rem;
+  background-color: var(--bg-hero);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 6rem;
+  transition: border-color 0.3s ease, transform 0.3s var(--ease-editorial);
+}
+
+.member-stat:hover {
+  border-color: var(--accent-deep);
+  transform: translateY(-2px);
+}
+
+.member-stat__label {
+  font-size: 11.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-secondary);
+}
+
+.member-stat__value {
+  font-family: var(--font-serif);
+  font-size: 32rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink);
+}
+
+/* Portal Navigation Tabs */
+.portal-nav {
+  display: flex;
+  align-items: center;
+  gap: 10rem;
+  overflow-x: auto;
+  padding-bottom: 12rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.portal-nav__btn {
+  white-space: nowrap;
+  padding: 10rem 18rem;
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+  font-size: 13.5rem;
+  letter-spacing: 0.03em;
+  color: var(--ink-secondary);
+  background: transparent;
+  transition: all 0.28s ease;
+}
+
+.portal-nav__btn:hover {
+  color: var(--ink);
+  border-color: var(--border-subtle);
+}
+
+.portal-nav__btn.is-active {
+  background-color: var(--accent-deep);
+  border-color: var(--accent-deep);
+  color: var(--white);
+}
+
+/* Portal Grids & Cards */
+.portal-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28rem;
+  align-items: start;
+}
+
+.portal-grid-calendar {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 28rem;
+  align-items: start;
+}
+
+.portal-card {
+  padding: 32rem;
+  background-color: var(--bg-hero);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 16rem;
+}
+
+.portal-card__kicker {
+  font-size: 11rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+  font-weight: 500;
+}
+
+.portal-card__title {
+  font-family: var(--font-serif);
+  font-size: 28rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.portal-card__desc {
+  font-size: 14.5rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+/* Avatar Uploader */
+.avatar-uploader {
+  display: flex;
+  align-items: center;
+  gap: 24rem;
+  flex-wrap: wrap;
+  margin-top: 6rem;
+}
+
+.avatar-uploader__controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10rem;
+  align-items: flex-start;
+}
+
+.avatar-uploader__btn {
+  cursor: pointer;
+}
+
+.avatar-uploader__hint {
+  font-size: 12.5rem;
+  color: var(--ink-secondary);
+}
+
+.birthday-card-box,
+.prayer-anon-box {
+  padding: 16rem 18rem;
+  background-color: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 6rem;
+}
+
+.birthday-card-box__note,
+.prayer-anon-box__note {
+  font-size: 13rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+  padding-left: 25rem;
+}
+
+/* Interactive Monthly Calendar */
+.cal-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16rem;
+  flex-wrap: wrap;
+}
+
+.cal-nav {
+  display: flex;
+  align-items: center;
+  gap: 8rem;
+}
+
+.cal-nav__btn {
+  padding: 7rem 12rem;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-page);
+  font-size: 13rem;
+  color: var(--ink);
+  transition: all 0.25s ease;
+}
+
+.cal-nav__btn:hover {
+  border-color: var(--accent-deep);
+  background: var(--accent-deep);
+  color: var(--white);
+}
+
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6rem;
+  text-align: center;
+  font-size: 11.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-top: 8rem;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6rem;
+}
+
+.cal-cell {
+  aspect-ratio: 1 / 0.92;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5rem;
+  font-size: 14rem;
+  color: var(--ink);
+  transition: all 0.2s ease;
+}
+
+.cal-cell:hover:not(.cal-cell--empty) {
+  border-color: var(--accent-deep);
+}
+
+.cal-cell--empty {
+  border-color: transparent;
+  background: transparent;
+  pointer-events: none;
+}
+
+.cal-cell.is-today {
+  border-color: var(--accent-deep);
+  font-weight: 600;
+  background: #f5ebe3;
+}
+
+.cal-cell.is-selected {
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+  color: var(--white);
+}
+
+.cal-cell__dots {
+  display: flex;
+  gap: 4rem;
+  min-height: 6rem;
+}
+
+.cal-dot {
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.cal-dot--event { background-color: var(--accent-deep); }
+.cal-dot--reminder { background-color: #2f6f5e; }
+.cal-dot--birthday { background-color: #c28a2e; }
+
+.cal-cell.is-selected .cal-dot {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85);
+}
+
+.cal-legend {
+  display: flex;
+  align-items: center;
+  gap: 18rem;
+  flex-wrap: wrap;
+  font-size: 12.5rem;
+  color: var(--ink-secondary);
+  padding-top: 6rem;
+}
+
+.cal-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6rem;
+}
+
+.cal-day-detail {
+  margin-top: 10rem;
+  padding-top: 18rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cal-day-detail__title {
+  font-family: var(--font-serif);
+  font-size: 21rem;
+  font-weight: 500;
+  margin-bottom: 12rem;
+  color: var(--ink);
+}
+
+.cal-events-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12rem;
+}
+
+.cal-event-row {
+  padding: 14rem 16rem;
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-deep);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14rem;
+}
+
+.cal-event-row--reminder { border-left-color: #2f6f5e; }
+.cal-event-row--birthday { border-left-color: #c28a2e; }
+
+.cal-event-row__main {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+.cal-event-row__tag {
+  font-size: 10.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+
+.cal-event-row__title {
+  font-size: 15rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.cal-event-row__meta {
+  font-size: 12.5rem;
+  color: var(--ink-secondary);
+}
+
+.cal-event-row__desc {
+  font-size: 13rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+  margin-top: 4rem;
+}
+
+.cal-event-row__remind {
+  font-size: 12.5rem;
+  color: var(--accent-deep);
+  white-space: nowrap;
+}
+
+/* Portal Lists (Reminders, Quiz History, Tithes, Prayer) */
+.portal-sublist-wrap {
+  margin-top: 12rem;
+  padding-top: 18rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.portal-sublist-title {
+  font-family: var(--font-serif);
+  font-size: 20rem;
+  font-weight: 500;
+  margin-bottom: 12rem;
+  color: var(--ink);
+}
+
+.portal-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10rem;
+}
+
+.portal-list__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14rem;
+  padding: 12rem 14rem;
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+}
+
+.portal-list__item--stack {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6rem;
+}
+
+.portal-list__item.is-completed .portal-list__title {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.portal-list__check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rem;
+  cursor: pointer;
+}
+
+.portal-list__check input {
+  margin-top: 4rem;
+  width: 15rem;
+  height: 15rem;
+  accent-color: var(--accent-deep);
+}
+
+.portal-list__title {
+  font-size: 14.5rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.portal-list__meta {
+  font-size: 12.5rem;
+  color: var(--ink-secondary);
+}
+
+/* Bible Quiz */
+.quiz-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rem;
+}
+
+.quiz-topic-btn {
+  padding: 8rem 14rem;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-page);
+  font-size: 12.5rem;
+  color: var(--ink);
+  transition: all 0.25s ease;
+}
+
+.quiz-topic-btn.is-active,
+.quiz-topic-btn:hover {
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+  color: var(--white);
+}
+
+.quiz-progress {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-deep);
+  margin-bottom: 8rem;
+}
+
+.quiz-bar {
+  height: 4rem;
+  background: var(--border-subtle);
+  overflow: hidden;
+  margin-bottom: 18rem;
+}
+
+.quiz-bar__fill {
+  display: block;
+  height: 100%;
+  background: var(--accent-deep);
+  transition: width 0.35s ease;
+}
+
+.quiz-question {
+  font-family: var(--font-serif);
+  font-size: 24rem;
+  font-weight: 500;
+  line-height: 1.28;
+  color: var(--ink);
+  margin-bottom: 18rem;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10rem;
+}
+
+.quiz-option {
+  text-align: left;
+  padding: 13rem 16rem;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-page);
+  font-size: 14.5rem;
+  line-height: 1.4;
+  color: var(--ink);
+  transition: all 0.22s ease;
+}
+
+.quiz-option:hover:not(:disabled) {
+  border-color: var(--accent-deep);
+  background: var(--bg-surface-2);
+}
+
+.quiz-option.is-correct {
+  border-color: #2f6f5e;
+  background: #e7f3ef;
+  color: #184439;
+  font-weight: 500;
+}
+
+.quiz-option.is-wrong {
+  border-color: #8b2e2e;
+  background: #f9e8e8;
+  color: #6b1f1f;
+}
+
+.quiz-verse-note {
+  margin-top: 16rem;
+  padding: 14rem 16rem;
+  background: var(--bg-surface-2);
+  border-left: 3px solid var(--accent-deep);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16.5rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.quiz-controls {
+  margin-top: 16rem;
+}
+
+.quiz-summary {
+  padding: 24rem;
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 12rem;
+}
+
+.quiz-summary__score {
+  font-family: var(--font-serif);
+  font-size: 48rem;
+  font-weight: 500;
+  color: var(--accent-deep);
+  line-height: 1;
+}
+
+.quiz-summary__msg {
+  font-size: 15rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.quiz-score-pill {
+  font-family: var(--font-serif);
+  font-size: 20rem;
+  color: var(--accent-deep);
+  white-space: nowrap;
+}
+
+/* Tithe Summary Chips */
+.tithe-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rem;
+  margin-bottom: 6rem;
+}
+
+.tithe-total-chip {
+  padding: 12rem 16rem;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+.tithe-total-chip span {
+  font-size: 11rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-secondary);
+}
+
+.tithe-total-chip strong {
+  font-family: var(--font-serif);
+  font-size: 26rem;
+  font-weight: 500;
+  color: var(--accent-deep);
+}
+
+/* ==========================================================================
    Section 6: Reveal-Under Footer with Scroll-Scrubbed Parallax & Unblur
    ========================================================================== */
 .footer-placeholder {
@@ -2853,8 +3609,12 @@ button {
   .gallery-card--half .gallery-card__frame,
   .gallery-card--row-bottom .gallery-card__frame { height: auto; aspect-ratio: 4 / 3; }
   .auth-section { padding: 120px 0 80px; }
-  .auth-card { padding: 36px 24px; }
+  .auth-card, .auth-shell--signed-in .auth-card { padding: 30px 20px; }
   .auth-tab { font-size: 24px; }
+  .form-grid-2, .portal-grid-2, .portal-grid-calendar { grid-template-columns: 1fr; }
+  .member-stats { grid-template-columns: 1fr 1fr; }
+  .member-hero__name { font-size: 28px; }
+  .portal-card { padding: 22px 18px; }
   .lightbox { padding: 20px; }
   .lightbox__bar { flex-direction: column; gap: 14px; }
   .track-item { grid-template-columns: 44px 1fr; gap: 12px; }

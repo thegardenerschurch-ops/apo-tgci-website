@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Member Sign In — APO Ministries</title>
-  <meta name="description" content="Sign in or create your member account for APO Ministries and The Gardener's Church International using Email, Google, or a Passkey.">
+  <title>Member Portal — APO Ministries</title>
+  <meta name="description" content="Sign in or create your APO Ministries &amp; The Gardener's Church International member profile with Email, Google, or a Passkey.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
@@ -54,10 +54,10 @@
 
     <section class="auth-section">
       <div class="container">
-        <div class="auth-shell">
+        <div class="auth-shell" data-auth-shell>
 
-          <!-- Left Visual Narrative -->
-          <div class="auth-visual fade-up">
+          <!-- Left Visual Narrative (shown when signed out) -->
+          <div class="auth-visual fade-up" data-auth-visual>
             <div class="section-kicker">
               <svg class="section-kicker__arrow scroll-draw--horizontal" viewBox="0 0 112 12" fill="none" aria-hidden="true">
                 <path d="M0 6H110M110 6L105 1M110 6L105 11" stroke="currentColor" stroke-width="0.9"/>
@@ -70,11 +70,11 @@
             </div>
 
             <p class="auth-visual__quote">
-              &ldquo;Bringing the Total Gospel to the Total Man — nurturing every soul from seed to harvest.&rdquo;
+              &ldquo;Bringing the Total Gospel to the Total Man &mdash; nurturing every soul from seed to harvest.&rdquo;
             </p>
           </div>
 
-          <!-- Right Sign In / Create Account / Member Security Card -->
+          <!-- Right Auth Card (expands to Full Member Dashboard when signed in) -->
           <div class="auth-card fade-up" data-auth-portal>
             <div class="auth-tabs" role="tablist">
               <button type="button" class="auth-tab is-active" data-auth-tab="signin" role="tab" aria-selected="true">Sign In</button>
@@ -141,7 +141,7 @@
               </form>
             </div>
 
-            <!-- CREATE ACCOUNT PANEL (Google + Passkey + Email) -->
+            <!-- CREATE ACCOUNT PANEL (Google + Passkey + Email with Profile Details) -->
             <div data-auth-panel="register" hidden>
               <div class="auth-providers">
                 <button type="button" class="auth-provider-btn" data-google-auth>
@@ -178,6 +178,23 @@
                   <input id="reg-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
                 </div>
 
+                <div class="form-grid-2">
+                  <div class="form-field">
+                    <label for="reg-dob">Date of Birth</label>
+                    <input id="reg-dob" name="dob" type="date" autocomplete="bday">
+                  </div>
+
+                  <div class="form-field">
+                    <label for="reg-location">Location</label>
+                    <input id="reg-location" name="location" type="text" autocomplete="address-level2" placeholder="City, State / Country">
+                  </div>
+                </div>
+
+                <label class="auth-check auth-birthday-opt">
+                  <input type="checkbox" name="birthdayCelebration" checked>
+                  <span><strong>Birthday Reminder &amp; Celebration</strong> &mdash; remind me as my birthday approaches and celebrate with the TGCI family</span>
+                </label>
+
                 <div class="form-field">
                   <label for="reg-password">Create Password</label>
                   <div class="auth-password-wrap">
@@ -203,29 +220,15 @@
               </form>
             </div>
 
-            <!-- PASSWORDLESS PASSKEY ACCOUNT CREATION PANEL -->
+            <!-- PASSWORDLESS PASSKEY ACCOUNT CREATION PANEL (with Name, DOB + Birthday Celebration, Location) -->
             <div data-auth-panel="passkey-signup" hidden>
               <div class="passkey-signup-intro">
-                <span class="passkey-signup-intro__kicker">PASSWORDLESS ACCOUNT &bull; 2 QUICK STEPS</span>
+                <span class="passkey-signup-intro__kicker">PASSKEY ACCOUNT &bull; MEMBER DETAILS</span>
                 <h2 class="passkey-signup-intro__title">Create Account with a Passkey</h2>
                 <p class="passkey-signup-intro__desc">
-                  Verify your identity once via Google or a passwordless email link &mdash; no password needed &mdash; then save your device Passkey immediately.
+                  Enter your member details below, verify once via email link or Google (no password needed), and immediately save your device Passkey.
                 </p>
               </div>
-
-              <div class="auth-providers">
-                <button type="button" class="auth-provider-btn" data-google-auth="passkey">
-                  <svg class="auth-provider-btn__icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.56-5.15 3.56-8.65z"/>
-                    <path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.95-2.91l-3.87-3c-1.08.72-2.46 1.15-4.08 1.15-3.14 0-5.8-2.12-6.75-4.97H1.25v3.1A12 12 0 0 0 12 24z"/>
-                    <path fill="#FBBC05" d="M5.25 14.27a7.21 7.21 0 0 1 0-4.54v-3.1H1.25a12 12 0 0 0 0 10.74l4-3.1z"/>
-                    <path fill="#EA4335" d="M12 4.76c1.76 0 3.35.61 4.6 1.8l3.44-3.44C17.95 1.19 15.23 0 12 0A12 12 0 0 0 1.25 6.63l4 3.1C6.2 6.88 8.86 4.76 12 4.76z"/>
-                  </svg>
-                  <span data-btn-label>Instant: Continue with Google &amp; Create Passkey</span>
-                </button>
-              </div>
-
-              <div class="auth-divider"><span>or passwordless with email</span></div>
 
               <form class="editorial-form" data-auth-form="passkey-signup">
                 <div class="form-field">
@@ -234,12 +237,27 @@
                 </div>
 
                 <div class="form-field">
+                  <label for="pk-reg-dob">Date of Birth</label>
+                  <input id="pk-reg-dob" name="dob" type="date" autocomplete="bday">
+                </div>
+
+                <label class="auth-check auth-birthday-opt">
+                  <input type="checkbox" name="birthdayCelebration" checked>
+                  <span><strong>Birthday Reminder &amp; Celebration</strong> &mdash; send me a birthday reminder and include me in TGCI birthday celebrations</span>
+                </label>
+
+                <div class="form-field">
+                  <label for="pk-reg-location">Location</label>
+                  <input id="pk-reg-location" name="location" type="text" autocomplete="address-level2" placeholder="e.g. Makurdi, Benue State, Nigeria">
+                </div>
+
+                <div class="form-field">
                   <label for="pk-reg-email">Email Address</label>
                   <input id="pk-reg-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
                 </div>
 
                 <div class="auth-actions auth-actions--stack">
-                  <button type="submit" class="auth-provider-btn auth-provider-btn--passkey">
+                  <button type="submit" class="auth-provider-btn auth-provider-btn--passkey-primary">
                     <svg class="auth-provider-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <circle cx="9.5" cy="7.5" r="4"/>
                       <path d="M2.5 20.5a7 7 0 0 1 11.4-5.4"/>
@@ -248,6 +266,19 @@
                     </svg>
                     <span data-btn-label>Send Email Link &amp; Create Passkey</span>
                   </button>
+
+                  <div class="auth-divider auth-divider--compact"><span>or verify instantly</span></div>
+
+                  <button type="button" class="auth-provider-btn" data-google-auth="passkey">
+                    <svg class="auth-provider-btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.56-5.15 3.56-8.65z"/>
+                      <path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.95-2.91l-3.87-3c-1.08.72-2.46 1.15-4.08 1.15-3.14 0-5.8-2.12-6.75-4.97H1.25v3.1A12 12 0 0 0 12 24z"/>
+                      <path fill="#FBBC05" d="M5.25 14.27a7.21 7.21 0 0 1 0-4.54v-3.1H1.25a12 12 0 0 0 0 10.74l4-3.1z"/>
+                      <path fill="#EA4335" d="M12 4.76c1.76 0 3.35.61 4.6 1.8l3.44-3.44C17.95 1.19 15.23 0 12 0A12 12 0 0 0 1.25 6.63l4 3.1C6.2 6.88 8.86 4.76 12 4.76z"/>
+                    </svg>
+                    <span data-btn-label>Continue with Google &amp; Create Passkey</span>
+                  </button>
+
                   <a href="#" class="animated-link" data-back-register>Back to Create Account</a>
                 </div>
               </form>
@@ -286,8 +317,11 @@
             <!-- Global Auth Feedback -->
             <p class="auth-global-feedback" data-auth-feedback aria-live="polite"></p>
 
-            <!-- ACTIVE SIGNED-IN MEMBER DASHBOARD & PASSKEY MANAGEMENT -->
-            <div class="auth-member-card" data-member-panel hidden>
+            <!-- =================================================================
+                 ACTIVE SIGNED-IN MEMBER PORTAL DASHBOARD
+                 ================================================================= -->
+            <div class="member-dashboard" data-member-panel hidden>
+
               <!-- Step 2 Passkey Setup Callout (shown immediately after Create Account with Passkey) -->
               <div class="passkey-onboarding" data-passkey-onboarding hidden>
                 <div class="passkey-onboarding__head">
@@ -309,46 +343,412 @@
                 </button>
               </div>
 
-              <div class="auth-member-head">
-                <div class="auth-member-avatar" data-member-avatar aria-hidden="true">M</div>
-                <div>
-                  <span class="auth-member-badge" data-member-provider>Signed in to APO Ministries</span>
-                  <h2 class="editorial-card__title" data-member-name>Member</h2>
+              <!-- Member Header Summary -->
+              <div class="member-hero">
+                <div class="member-hero__identity">
+                  <div class="auth-member-avatar auth-member-avatar--lg" data-member-avatar aria-hidden="true">M</div>
+                  <div class="member-hero__meta">
+                    <span class="auth-member-badge" data-member-provider>Signed in to APO Ministries</span>
+                    <h1 class="member-hero__name" data-member-name>Member</h1>
+                    <div class="member-hero__sub">
+                      <span data-member-email></span>
+                      <span class="member-hero__dot" data-member-location-sep hidden>&bull;</span>
+                      <span data-member-location></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="member-hero__actions">
+                  <a href="music.html" class="btn-outline">APO Music &rarr;</a>
+                  <button type="button" class="btn-outline" data-signout-btn>Sign Out</button>
                 </div>
               </div>
 
-              <p class="editorial-card__text">
-                Welcome back, <strong data-member-email></strong>. Explore worship releases in APO Music, upcoming TGCI gatherings, or manage your device passkeys below.
-              </p>
-
-              <!-- Passkey Enrollment & Management -->
-              <div class="passkey-box">
-                <h3 class="passkey-box__title">Passkeys &amp; Biometric Sign-In</h3>
-                <p class="passkey-box__desc">
-                  Register this device so you can sign in with Face ID, Touch ID, Windows Hello, or a hardware security key — no password needed.
-                </p>
-                <ul class="passkey-list" data-passkey-list>
-                  <li class="passkey-empty">Loading passkeys...</li>
-                </ul>
-                <div>
-                  <button type="button" class="auth-provider-btn auth-provider-btn--passkey" data-register-passkey>
-                    <svg class="auth-provider-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <circle cx="9.5" cy="7.5" r="4"/>
-                      <path d="M2.5 20.5a7 7 0 0 1 11.4-5.4"/>
-                      <circle cx="17.5" cy="14.5" r="2.5"/>
-                      <path d="M17.5 17v4.5M17.5 19.5h2.5"/>
-                    </svg>
-                    <span data-btn-label>Register a Passkey on This Device</span>
-                  </button>
+              <!-- Dynamic Birthday Celebration Banner -->
+              <div class="birthday-banner" data-birthday-banner hidden>
+                <div class="birthday-banner__icon" aria-hidden="true">&#10022;</div>
+                <div class="birthday-banner__body">
+                  <span class="birthday-banner__kicker" data-birthday-kicker>BIRTHDAY REMINDER &amp; CELEBRATION</span>
+                  <p class="birthday-banner__text" data-birthday-text></p>
                 </div>
-                <p class="form-feedback" data-passkey-status aria-live="polite"></p>
+                <button type="button" class="animated-link" data-portal-jump="profile">Edit Birthday</button>
               </div>
 
-              <div class="auth-member-links">
-                <a href="music.html" class="btn-outline">APO Music &rarr;</a>
-                <a href="tgci.html" class="btn-outline">TGCI Gatherings &rarr;</a>
-                <button type="button" class="btn-outline" data-signout-btn>Sign Out</button>
+              <!-- Quick Stats Row -->
+              <div class="member-stats">
+                <button type="button" class="member-stat" data-portal-jump="calendar">
+                  <span class="member-stat__label">Upcoming Reminders</span>
+                  <strong class="member-stat__value" data-stat-reminders>0</strong>
+                </button>
+                <button type="button" class="member-stat" data-portal-jump="tithes">
+                  <span class="member-stat__label">Tithes Logged</span>
+                  <strong class="member-stat__value" data-stat-tithes>0</strong>
+                </button>
+                <button type="button" class="member-stat" data-portal-jump="quiz">
+                  <span class="member-stat__label">Best Bible Quiz</span>
+                  <strong class="member-stat__value" data-stat-quiz>&mdash;</strong>
+                </button>
+                <button type="button" class="member-stat" data-portal-jump="security">
+                  <span class="member-stat__label">Active Passkeys</span>
+                  <strong class="member-stat__value" data-stat-passkeys>0</strong>
+                </button>
               </div>
+
+              <!-- Member Portal Navigation Tabs -->
+              <nav class="portal-nav" role="tablist" aria-label="Member Portal Sections">
+                <button type="button" class="portal-nav__btn is-active" data-portal-tab="profile" role="tab" aria-selected="true">Profile &amp; Birthday</button>
+                <button type="button" class="portal-nav__btn" data-portal-tab="calendar" role="tab" aria-selected="false">Calendar &amp; Reminders</button>
+                <button type="button" class="portal-nav__btn" data-portal-tab="quiz" role="tab" aria-selected="false">Bible Quiz</button>
+                <button type="button" class="portal-nav__btn" data-portal-tab="tithes" role="tab" aria-selected="false">My Tithes</button>
+                <button type="button" class="portal-nav__btn" data-portal-tab="prayer" role="tab" aria-selected="false">Anonymous Prayer</button>
+                <button type="button" class="portal-nav__btn" data-portal-tab="security" role="tab" aria-selected="false">Passkeys &amp; Security</button>
+              </nav>
+
+              <!-- TAB 1: PROFILE, PHOTO (<= 5MB), DOB & BIRTHDAY CELEBRATION, LOCATION -->
+              <section class="portal-section" data-portal-section="profile">
+                <div class="portal-grid-2">
+                  <!-- Profile Picture Card -->
+                  <div class="portal-card">
+                    <span class="portal-card__kicker">PROFILE PICTURE</span>
+                    <h2 class="portal-card__title">Your Member Photo</h2>
+                    <p class="portal-card__desc">Upload a clear profile photo (JPG, PNG, WebP, or GIF &mdash; <strong>maximum 5 MB</strong>).</p>
+
+                    <div class="avatar-uploader">
+                      <div class="auth-member-avatar auth-member-avatar--xl" data-profile-avatar-preview aria-hidden="true">M</div>
+                      <div class="avatar-uploader__controls">
+                        <label class="btn-outline avatar-uploader__btn">
+                          <span data-avatar-btn-label>Choose Photo (Max 5 MB)</span>
+                          <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-avatar-input hidden>
+                        </label>
+                        <span class="avatar-uploader__hint">Square portrait works best. Strictly up to 5 MB.</span>
+                      </div>
+                    </div>
+                    <p class="form-feedback" data-avatar-feedback aria-live="polite"></p>
+                  </div>
+
+                  <!-- Member Details & Birthday Celebration Form -->
+                  <div class="portal-card">
+                    <span class="portal-card__kicker">PERSONAL DETAILS</span>
+                    <h2 class="portal-card__title">Profile &amp; Birthday Celebration</h2>
+
+                    <form class="editorial-form editorial-form--compact" data-profile-form>
+                      <div class="form-field">
+                        <label for="prof-name">Full Name</label>
+                        <input id="prof-name" name="full_name" type="text" required placeholder="Your full name">
+                      </div>
+
+                      <div class="form-field">
+                        <label for="prof-dob">Date of Birth</label>
+                        <input id="prof-dob" name="date_of_birth" type="date">
+                      </div>
+
+                      <div class="birthday-card-box">
+                        <label class="auth-check">
+                          <input type="checkbox" name="birthday_celebration_opt_in" checked>
+                          <span><strong>Birthday Reminder &amp; Celebration</strong></span>
+                        </label>
+                        <p class="birthday-card-box__note">
+                          Receive a birthday reminder in your portal &amp; calendar and be celebrated with the TGCI family on your special day.
+                        </p>
+                      </div>
+
+                      <div class="form-field">
+                        <label for="prof-location">Location</label>
+                        <input id="prof-location" name="location" type="text" placeholder="e.g. Makurdi, Benue State, Nigeria">
+                      </div>
+
+                      <div class="portal-form-actions">
+                        <button type="submit" class="auth-provider-btn auth-provider-btn--passkey-primary">
+                          <span data-btn-label>Save Profile Details</span>
+                        </button>
+                      </div>
+                      <p class="form-feedback" data-profile-feedback aria-live="polite"></p>
+                    </form>
+                  </div>
+                </div>
+              </section>
+
+              <!-- TAB 2: UPCOMING EVENTS CALENDAR & PERSONAL REMINDERS -->
+              <section class="portal-section" data-portal-section="calendar" hidden>
+                <div class="portal-grid-calendar">
+                  <!-- Interactive Monthly Calendar -->
+                  <div class="portal-card">
+                    <div class="cal-header">
+                      <div>
+                        <span class="portal-card__kicker">UPCOMING EVENTS CALENDAR</span>
+                        <h2 class="portal-card__title" data-cal-month-label>Month Year</h2>
+                      </div>
+                      <div class="cal-nav">
+                        <button type="button" class="cal-nav__btn" data-cal-prev aria-label="Previous month">&larr;</button>
+                        <button type="button" class="cal-nav__btn cal-nav__btn--today" data-cal-today>Today</button>
+                        <button type="button" class="cal-nav__btn" data-cal-next aria-label="Next month">&rarr;</button>
+                      </div>
+                    </div>
+
+                    <div class="cal-weekdays" aria-hidden="true">
+                      <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                    </div>
+                    <div class="cal-grid" data-cal-grid></div>
+
+                    <div class="cal-legend">
+                      <span><i class="cal-dot cal-dot--event"></i> Church Event</span>
+                      <span><i class="cal-dot cal-dot--reminder"></i> My Reminder</span>
+                      <span><i class="cal-dot cal-dot--birthday"></i> Birthday</span>
+                    </div>
+
+                    <div class="cal-day-detail" data-cal-day-detail>
+                      <h3 class="cal-day-detail__title" data-cal-selected-title>Upcoming Church Gatherings</h3>
+                      <ul class="cal-events-list" data-cal-events-list></ul>
+                    </div>
+                  </div>
+
+                  <!-- Personal Reminders Manager -->
+                  <div class="portal-card">
+                    <span class="portal-card__kicker">PERSONAL REMINDERS</span>
+                    <h2 class="portal-card__title">My Spiritual &amp; Event Reminders</h2>
+                    <p class="portal-card__desc">Set reminders for services, prayer hours, fasting days, tithes, or birthdays.</p>
+
+                    <form class="editorial-form editorial-form--compact" data-reminder-form>
+                      <div class="form-field">
+                        <label for="rem-title">Reminder Title</label>
+                        <input id="rem-title" name="title" type="text" required placeholder="e.g. Wednesday Midweek Prayer">
+                      </div>
+
+                      <div class="form-grid-2">
+                        <div class="form-field">
+                          <label for="rem-date">Date</label>
+                          <input id="rem-date" name="reminder_date" type="date" required>
+                        </div>
+                        <div class="form-field">
+                          <label for="rem-time">Time (Optional)</label>
+                          <input id="rem-time" name="reminder_time" type="time">
+                        </div>
+                      </div>
+
+                      <div class="form-field">
+                        <label for="rem-category">Category</label>
+                        <select id="rem-category" name="category">
+                          <option value="Personal">Personal</option>
+                          <option value="Church Event">Church Event</option>
+                          <option value="Prayer">Prayer &amp; Fasting</option>
+                          <option value="Birthday">Birthday Celebration</option>
+                          <option value="Tithe">Tithe &amp; Seed</option>
+                        </select>
+                      </div>
+
+                      <button type="submit" class="auth-provider-btn auth-provider-btn--passkey">
+                        <span data-btn-label>+ Add Reminder</span>
+                      </button>
+                      <p class="form-feedback" data-reminder-feedback aria-live="polite"></p>
+                    </form>
+
+                    <div class="portal-sublist-wrap">
+                      <h3 class="portal-sublist-title">Saved Reminders</h3>
+                      <ul class="portal-list" data-reminders-list>
+                        <li class="passkey-empty">Loading reminders...</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- TAB 3: INTERACTIVE BIBLE QUIZ -->
+              <section class="portal-section" data-portal-section="quiz" hidden>
+                <div class="portal-grid-2">
+                  <div class="portal-card">
+                    <span class="portal-card__kicker">SCRIPTURE CHALLENGE</span>
+                    <h2 class="portal-card__title">Interactive Bible Quiz</h2>
+                    <p class="portal-card__desc">Sharpen your knowledge of the Word across three curated Bible study tracks.</p>
+
+                    <div class="quiz-topics" data-quiz-topics>
+                      <button type="button" class="quiz-topic-btn is-active" data-quiz-topic="seed_harvest">Seed to Harvest &amp; Faith</button>
+                      <button type="button" class="quiz-topic-btn" data-quiz-topic="life_of_jesus">Life of Jesus</button>
+                      <button type="button" class="quiz-topic-btn" data-quiz-topic="old_testament">Old Testament</button>
+                    </div>
+
+                    <div class="quiz-stage" data-quiz-stage>
+                      <div class="quiz-progress">
+                        <span data-quiz-counter>Question 1 of 5</span>
+                        <span data-quiz-score-live>Score: 0</span>
+                      </div>
+                      <div class="quiz-bar"><span class="quiz-bar__fill" data-quiz-bar style="width: 20%;"></span></div>
+                      <h3 class="quiz-question" data-quiz-question></h3>
+                      <div class="quiz-options" data-quiz-options></div>
+                      <div class="quiz-verse-note" data-quiz-explanation hidden></div>
+                      <div class="quiz-controls">
+                        <button type="button" class="auth-provider-btn auth-provider-btn--passkey-primary" data-quiz-next hidden>Next Question &rarr;</button>
+                      </div>
+                    </div>
+
+                    <div class="quiz-summary" data-quiz-summary hidden>
+                      <span class="portal-card__kicker">QUIZ COMPLETE</span>
+                      <h3 class="quiz-summary__score" data-quiz-final-score>5 / 5</h3>
+                      <p class="quiz-summary__msg" data-quiz-final-msg></p>
+                      <button type="button" class="auth-provider-btn auth-provider-btn--passkey" data-quiz-restart>Play Again or Try Another Topic</button>
+                    </div>
+                  </div>
+
+                  <div class="portal-card">
+                    <span class="portal-card__kicker">YOUR PROGRESS</span>
+                    <h2 class="portal-card__title">Recent Bible Quiz History</h2>
+                    <p class="portal-card__desc">Your completed quizzes are saved privately to your member profile.</p>
+                    <ul class="portal-list" data-quiz-history>
+                      <li class="passkey-empty">Complete a quiz to see your score history here.</li>
+                    </ul>
+                  </div>
+                </div>
+              </section>
+
+              <!-- TAB 4: PRIVATE MEMBER TITHES TRACKER -->
+              <section class="portal-section" data-portal-section="tithes" hidden>
+                <div class="portal-grid-2">
+                  <div class="portal-card">
+                    <span class="portal-card__kicker">STEWARDSHIP RECORD &bull; PRIVATE</span>
+                    <h2 class="portal-card__title">Record a Tithe</h2>
+                    <p class="portal-card__desc">Keep a private personal record of your tithes. Only you can view your tithe history.</p>
+
+                    <form class="editorial-form editorial-form--compact" data-tithe-form>
+                      <div class="form-grid-2">
+                        <div class="form-field">
+                          <label for="tithe-amount">Amount</label>
+                          <input id="tithe-amount" name="amount" type="number" step="0.01" min="1" required placeholder="e.g. 25000">
+                        </div>
+                        <div class="form-field">
+                          <label for="tithe-currency">Currency</label>
+                          <select id="tithe-currency" name="currency">
+                            <option value="NGN">NGN (&#8358;)</option>
+                            <option value="USD">USD ($)</option>
+                            <option value="GBP">GBP (&pound;)</option>
+                            <option value="EUR">EUR (&euro;)</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div class="form-grid-2">
+                        <div class="form-field">
+                          <label for="tithe-date">Date</label>
+                          <input id="tithe-date" name="tithe_date" type="date" required>
+                        </div>
+                        <div class="form-field">
+                          <label for="tithe-method">Method</label>
+                          <select id="tithe-method" name="payment_method">
+                            <option value="Bank Transfer">Bank Transfer</option>
+                            <option value="In-Church Offering">In-Church Offering</option>
+                            <option value="Online Transfer">Online Transfer</option>
+                            <option value="Cash / Envelope">Cash / Envelope</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div class="form-field">
+                        <label for="tithe-ref">Reference / Receipt Note (Optional)</label>
+                        <input id="tithe-ref" name="reference" type="text" placeholder="e.g. December Tithe / Transfer Ref">
+                      </div>
+
+                      <button type="submit" class="auth-provider-btn auth-provider-btn--passkey-primary">
+                        <span data-btn-label>Save Tithe Entry</span>
+                      </button>
+                      <p class="form-feedback" data-tithe-feedback aria-live="polite"></p>
+                    </form>
+                  </div>
+
+                  <div class="portal-card">
+                    <span class="portal-card__kicker">MY TITHES LEDGER</span>
+                    <h2 class="portal-card__title">Personal Tithe History</h2>
+                    <div class="tithe-totals" data-tithe-totals>
+                      <span class="passkey-empty">No tithes recorded yet.</span>
+                    </div>
+                    <ul class="portal-list" data-tithes-list>
+                      <li class="passkey-empty">Loading tithe records...</li>
+                    </ul>
+                  </div>
+                </div>
+              </section>
+
+              <!-- TAB 5: ANONYMOUS PRAYER REQUESTS -->
+              <section class="portal-section" data-portal-section="prayer" hidden>
+                <div class="portal-grid-2">
+                  <div class="portal-card">
+                    <span class="portal-card__kicker">INTERCESSION &amp; SUPPORT</span>
+                    <h2 class="portal-card__title">Submit a Prayer Request</h2>
+                    <p class="portal-card__desc">Share your burden or thanksgiving with the APO Ministries &amp; TGCI prayer team. Anonymous submission is turned on by default.</p>
+
+                    <form class="editorial-form editorial-form--compact" data-prayer-form>
+                      <div class="prayer-anon-box">
+                        <label class="auth-check">
+                          <input type="checkbox" name="is_anonymous" checked data-prayer-anon-toggle>
+                          <span><strong>Submit Anonymously</strong> (hide my name &amp; account)</span>
+                        </label>
+                        <p class="prayer-anon-box__note" data-prayer-anon-note>
+                          Truly anonymous: your name and user ID are never attached to this request.
+                        </p>
+                      </div>
+
+                      <div class="form-field">
+                        <label for="prayer-category">Prayer Category</label>
+                        <select id="prayer-category" name="category">
+                          <option value="General">General Prayer</option>
+                          <option value="Healing">Healing &amp; Health</option>
+                          <option value="Family">Family &amp; Relationships</option>
+                          <option value="Breakthrough">Breakthrough &amp; Provision</option>
+                          <option value="Guidance">Guidance &amp; Wisdom</option>
+                          <option value="Thanksgiving">Thanksgiving &amp; Praise</option>
+                        </select>
+                      </div>
+
+                      <div class="form-field">
+                        <label for="prayer-text">Your Prayer Request</label>
+                        <textarea id="prayer-text" name="request_text" rows="5" required placeholder="Write your prayer request or praise report here..."></textarea>
+                      </div>
+
+                      <button type="submit" class="auth-provider-btn auth-provider-btn--passkey-primary">
+                        <span data-btn-label>Send Prayer Request</span>
+                      </button>
+                      <p class="form-feedback" data-prayer-feedback aria-live="polite"></p>
+                    </form>
+                  </div>
+
+                  <div class="portal-card">
+                    <span class="portal-card__kicker">CONFIDENTIALITY &amp; NAMED REQUESTS</span>
+                    <h2 class="portal-card__title">How Prayer Privacy Works</h2>
+                    <p class="portal-card__desc">
+                      When <strong>Submit Anonymously</strong> is checked, your request is stored with zero link to your identity &mdash; so even this list cannot trace it back to you.
+                    </p>
+                    <div class="portal-sublist-wrap">
+                      <h3 class="portal-sublist-title">Your Named Prayer Requests</h3>
+                      <ul class="portal-list" data-prayer-history>
+                        <li class="passkey-empty">Named requests you choose to share will appear here.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- TAB 6: PASSKEYS & SECURITY -->
+              <section class="portal-section" data-portal-section="security" hidden>
+                <div class="passkey-box">
+                  <h2 class="passkey-box__title">Passkeys &amp; Biometric Sign-In</h2>
+                  <p class="passkey-box__desc">
+                    Register this device so you can sign in with Face ID, Touch ID, Windows Hello, or a hardware security key &mdash; no password needed.
+                  </p>
+                  <ul class="passkey-list" data-passkey-list>
+                    <li class="passkey-empty">Loading passkeys...</li>
+                  </ul>
+                  <div>
+                    <button type="button" class="auth-provider-btn auth-provider-btn--passkey" data-register-passkey>
+                      <svg class="auth-provider-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="9.5" cy="7.5" r="4"/>
+                        <path d="M2.5 20.5a7 7 0 0 1 11.4-5.4"/>
+                        <circle cx="17.5" cy="14.5" r="2.5"/>
+                        <path d="M17.5 17v4.5M17.5 19.5h2.5"/>
+                      </svg>
+                      <span data-btn-label>Register a Passkey on This Device</span>
+                    </button>
+                  </div>
+                  <p class="form-feedback" data-passkey-status aria-live="polite"></p>
+                </div>
+              </section>
+
             </div>
 
           </div>
@@ -397,6 +797,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js" defer></script>
   <script src="js/supabase-config.js" defer></script>
   <script src="js/auth.js" defer></script>
+  <script src="js/portal.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
