@@ -28,11 +28,41 @@
     return window.__apoSupabase;
   }
 
-  function getRedirectUrl() {
-    if (window.location.protocol === 'file:') {
-      return 'https://apo-tgci-website.vercel.app/signin.html';
+  function getRedirectUrl(setupPasskey) {
+    const base =
+      window.location.protocol === 'file:'
+        ? 'https://apo-tgci-website.vercel.app/signin.html'
+        : `${window.location.origin}/signin.html`;
+    return setupPasskey ? `${base}?setup_passkey=1` : base;
+  }
+
+  function hasPendingPasskeySetup() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('setup_passkey') === '1') return true;
+      return sessionStorage.getItem('apo_pending_passkey') === '1';
+    } catch (_) {
+      return false;
     }
-    return `${window.location.origin}/signin.html`;
+  }
+
+  function setPendingPasskeySetup(enabled) {
+    try {
+      if (enabled) {
+        sessionStorage.setItem('apo_pending_passkey', '1');
+      } else {
+        sessionStorage.removeItem('apo_pending_passkey');
+      }
+    } catch (_) {
+      // Ignore storage errors in private browsing
+    }
+    if (!enabled && window.history && window.location.search.includes('setup_passkey')) {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.delete('setup_passkey');
+        window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+      } catch (_) {}
+    }
   }
 
   function formatAuthError(error, context) {
@@ -152,13 +182,15 @@
     const memberAvatarEl = portal.querySelector('[data-member-avatar]');
     const passkeyListEl = portal.querySelector('[data-passkey-list]');
     const passkeyStatusEl = portal.querySelector('[data-passkey-status]');
-    const registerPasskeyBtn = portal.querySelector('[data-register-passkey]');
+    const passkeyOnboardingEl = portal.querySelector('[data-passkey-onboarding]');
+    const registerPasskeyBtns = Array.from(portal.querySelectorAll('[data-register-passkey]'));
     const globalFeedback = portal.querySelector('[data-auth-feedback]');
 
     function switchTab(name) {
       setStatus(globalFeedback, '', false);
+      const tabHighlight = name === 'passkey-signup' ? 'register' : name;
       tabs.forEach((t) => {
-        const active = t.dataset.authTab === name;
+        const active = t.dataset.authTab === tabHighlight;
         t.classList.toggle('is-active', active);
         t.setAttribute('aria-selected', String(active));
       });
@@ -192,6 +224,14 @@
       }
 
       const items = Array.isArray(data) ? data : data?.passkeys || [];
+      if (passkeyOnboardingEl) {
+        if (items.length > 0) {
+          passkeyOnboardingEl.hidden = true;
+          setPendingPasskeySetup(false);
+        } else {
+          passkeyOnboardingEl.hidden = !hasPendingPasskeySetup();
+        }
+      }
       if (!items.length) {
         passkeyListEl.innerHTML = '<li class="passkey-empty">No passkeys registered yet. Add one below for instant biometric sign-in.</li>';
         return;
@@ -245,6 +285,10 @@
           }
         }
 
+        if (passkeyOnboardingEl) {
+          passkeyOnboardingEl.hidden = !hasPendingPasskeySetup();
+        }
+
         loadUserPasskeys();
       } else {
         if (tabsWrap) tabsWrap.hidden = false;
@@ -255,6 +299,38 @@
 
     // Tab switching
     tabs.forEach((t) => t.addEventListener('click', () => switchTab(t.dataset.authTab)));
+
+    // Open/back for passwordless Passkey Account Creation panel
+    const passkeySignupOpenBtn = portal.querySelector('[data-passkey-signup-open]');
+    if (passkeySignupOpenBtn) {
+      passkeySignupOpenBtn.addEventListener('click', () => {
+        if (!window.PublicKeyCredential) {
+          setStatus(
+            globalFeedback,
+            'Your browser or device does not support Passkeys (WebAuthn). You can still create an account with Google or Email below.',
+            true
+          );
+          return;
+        }
+        switchTab('passkey-signup');
+      });
+    }
+
+    const backRegisterLink = portal.querySelector('[data-back-register]');
+    if (backRegisterLink) {
+      backRegisterLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        switchTab('register');
+      });
+    }
+
+    const dismissPasskeyOnboardingBtn = portal.querySelector('[data-dismiss-passkey-onboarding]');
+    if (dismissPasskeyOnboardingBtn) {
+      dismissPasskeyOnboardingBtn.addEventListener('click', () => {
+        setPendingPasskeySetup(false);
+        if (passkeyOnboardingEl) passkeyOnboardingEl.hidden = true;
+      });
+    }
 
     // Password visibility toggle
     portal.querySelectorAll('[data-toggle-password]').forEach((btn) => {
@@ -283,15 +359,17 @@
       });
     }
 
-    // 1. GOOGLE OAUTH (Sign In & Create Account buttons)
+    // 1. GOOGLE OAUTH (Sign In, Create Account, and Google + Passkey buttons)
     portal.querySelectorAll('[data-google-auth]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         setStatus(globalFeedback, '', false);
+        const wantsPasskey = btn.dataset.googleAuth === 'passkey';
+        setPendingPasskeySetup(wantsPasskey);
         setBusy(btn, true, 'Redirecting to Google...');
         const { error } = await sb.auth.signInWithOAuth({
           provider: 'google',
           options: {
-            redirectTo: getRedirectUrl(),
+            redirectTo: getRedirectUrl(wantsPasskey),
             queryParams: {
               access_type: 'offline',
               prompt: 'consent',
@@ -328,10 +406,11 @@
       });
     });
 
-    // 3. PASSKEY REGISTRATION (Inside signed-in Member Portal)
-    if (registerPasskeyBtn) {
-      registerPasskeyBtn.addEventListener('click', async () => {
+    // 3. PASSKEY REGISTRATION (Both Step 2 onboarding banner & Member Portal box)
+    registerPasskeyBtns.forEach((btn) => {
+      btn.addEventListener('click', async () => {
         setStatus(passkeyStatusEl, '', false);
+        setStatus(globalFeedback, '', false);
         if (!window.PublicKeyCredential) {
           setStatus(passkeyStatusEl, 'This browser or device does not support WebAuthn passkeys.', true);
           return;
@@ -340,18 +419,21 @@
           setStatus(passkeyStatusEl, 'Passkey registration requires Supabase JS v2.105+.', true);
           return;
         }
-        setBusy(registerPasskeyBtn, true, 'Follow device prompt...');
+        setBusy(btn, true, 'Follow device prompt...');
         const { data, error } = await sb.auth.registerPasskey();
-        setBusy(registerPasskeyBtn, false);
+        setBusy(btn, false);
         if (error) {
           setStatus(passkeyStatusEl, formatAuthError(error, 'passkey'), true);
+          setStatus(globalFeedback, formatAuthError(error, 'passkey'), true);
         } else {
+          setPendingPasskeySetup(false);
+          if (passkeyOnboardingEl) passkeyOnboardingEl.hidden = true;
           const label = data?.friendly_name ? ` (${data.friendly_name})` : '';
           setStatus(passkeyStatusEl, `Passkey registered successfully${label}. You can now sign in with one tap!`, false);
           loadUserPasskeys();
         }
       });
-    }
+    });
 
     // 4. EMAIL & PASSWORD SIGN IN
     const signInForm = portal.querySelector('[data-auth-form="signin"]');
@@ -375,7 +457,7 @@
       });
     }
 
-    // 5. EMAIL & PASSWORD SIGN UP
+    // 5. EMAIL & PASSWORD SIGN UP (with optional Passkey setup step)
     const registerForm = portal.querySelector('[data-auth-form="register"]');
     if (registerForm) {
       registerForm.addEventListener('submit', async (e) => {
@@ -384,14 +466,16 @@
         const name = registerForm.querySelector('[name="name"]').value.trim();
         const email = registerForm.querySelector('[name="email"]').value.trim();
         const password = registerForm.querySelector('[name="password"]').value;
+        const setupPasskey = Boolean(registerForm.querySelector('[name="setupPasskey"]')?.checked);
         const submitBtn = registerForm.querySelector('button[type="submit"]');
 
+        setPendingPasskeySetup(setupPasskey);
         setBusy(submitBtn, true);
         const { data, error } = await sb.auth.signUp({
           email,
           password,
           options: {
-            emailRedirectTo: getRedirectUrl(),
+            emailRedirectTo: getRedirectUrl(setupPasskey),
             data: { full_name: name },
           },
         });
@@ -401,13 +485,51 @@
           setStatus(globalFeedback, formatAuthError(error, 'signup'), true);
         } else if (data?.user && !data?.session) {
           registerForm.reset();
+          const passkeyMsg = setupPasskey
+            ? ' Clicking that link will bring you right back here to create your Passkey.'
+            : '';
           setStatus(
             globalFeedback,
-            `Account created for ${email}. Please check your email inbox and click the confirmation link to activate your account (then you can also register a Passkey).`,
+            `Account created for ${email}. Please check your inbox and click the confirmation link to activate your account.${passkeyMsg}`,
             false
           );
         } else {
           registerForm.reset();
+        }
+      });
+    }
+
+    // 5B. PASSWORDLESS EMAIL + PASSKEY ACCOUNT CREATION
+    const passkeySignupForm = portal.querySelector('[data-auth-form="passkey-signup"]');
+    if (passkeySignupForm) {
+      passkeySignupForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        setStatus(globalFeedback, '', false);
+        const name = passkeySignupForm.querySelector('[name="name"]').value.trim();
+        const email = passkeySignupForm.querySelector('[name="email"]').value.trim();
+        const submitBtn = passkeySignupForm.querySelector('button[type="submit"]');
+
+        setPendingPasskeySetup(true);
+        setBusy(submitBtn, true, 'Sending verification link...');
+        const { error } = await sb.auth.signInWithOtp({
+          email,
+          options: {
+            shouldCreateUser: true,
+            emailRedirectTo: getRedirectUrl(true),
+            data: { full_name: name },
+          },
+        });
+        setBusy(submitBtn, false);
+
+        if (error) {
+          setStatus(globalFeedback, formatAuthError(error, 'signup'), true);
+        } else {
+          passkeySignupForm.reset();
+          setStatus(
+            globalFeedback,
+            `Verification link sent to ${email}. Click the link in your inbox and we will take you straight to Step 2 to create your Passkey on this device.`,
+            false
+          );
         }
       });
     }

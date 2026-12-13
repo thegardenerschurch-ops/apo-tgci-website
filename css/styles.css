@@ -2433,6 +2433,111 @@ button {
   margin-top: -12rem;
 }
 
+.auth-passkey-opt {
+  align-items: flex-start;
+  font-size: 13.5rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+  margin-top: -6rem;
+}
+
+.auth-passkey-opt input {
+  margin-top: 3rem;
+  flex-shrink: 0;
+}
+
+.auth-actions--stack {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16rem;
+}
+
+.passkey-signup-intro {
+  margin-bottom: 24rem;
+}
+
+.passkey-signup-intro__kicker {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 11.5rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+  margin-bottom: 8rem;
+}
+
+.passkey-signup-intro__title {
+  font-family: var(--font-serif);
+  font-size: 28rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 10rem;
+}
+
+.passkey-signup-intro__desc {
+  font-size: 14.5rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.passkey-onboarding {
+  padding: 24rem 26rem;
+  background-color: var(--bg-surface-2);
+  border: 1px solid var(--accent-deep);
+  display: flex;
+  flex-direction: column;
+  gap: 12rem;
+}
+
+.passkey-onboarding__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rem;
+  flex-wrap: wrap;
+}
+
+.passkey-onboarding__badge {
+  font-family: var(--font-sans);
+  font-size: 11rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+  font-weight: 500;
+}
+
+.passkey-onboarding__dismiss {
+  font-size: 12.5rem;
+  color: var(--ink-secondary);
+}
+
+.passkey-onboarding__title {
+  font-family: var(--font-serif);
+  font-size: 24rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.passkey-onboarding__desc {
+  font-size: 14.5rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  margin-bottom: 4rem;
+}
+
+.auth-provider-btn--passkey-primary {
+  background-color: var(--accent-deep);
+  border-color: var(--accent-deep);
+  color: var(--white);
+}
+
+.auth-provider-btn--passkey-primary:hover:not(:disabled) {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+}
+
 .form-feedback--error {
   color: #8b2e2e;
 }
