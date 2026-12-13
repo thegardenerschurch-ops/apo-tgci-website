@@ -1,0 +1,10 @@
+{
+  "name": "apo-tgci-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "APO Ministries & The Gardener's Church International (TGCI) official website with Supabase Auth and Resend email APIs",
+  "dependencies": {
+    "resend": "^4.0.0"
+  }
+}

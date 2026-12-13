@@ -1770,16 +1770,49 @@
   function initForms() {
     document.querySelectorAll('[data-editorial-form]').forEach((form) => {
       const feedback = form.querySelector('.form-feedback');
-      form.addEventListener('submit', (e) => {
+      const submitBtn = form.querySelector('button[type="submit"]');
+
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const type = form.dataset.editorialForm;
+        const endpoint = type === 'newsletter' ? '/api/newsletter' : '/api/contact';
+        const formData = new FormData(form);
+        const payload = Object.fromEntries(formData.entries());
+
         if (feedback) {
-          feedback.textContent =
-            type === 'newsletter'
-              ? 'Thank you for subscribing. You will receive updates from APO Ministries.'
-              : 'Thank you for reaching out. Your message has been received — our ministry team will respond shortly.';
+          feedback.classList.remove('form-feedback--error');
+          feedback.textContent = type === 'newsletter' ? 'Subscribing...' : 'Sending your message...';
         }
-        form.reset();
+        if (submitBtn) submitBtn.disabled = true;
+
+        try {
+          const resp = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          const data = await resp.json().catch(() => ({}));
+
+          if (!resp.ok) {
+            throw new Error(data.error || 'Could not send email right now. Please try again.');
+          }
+
+          if (feedback) {
+            feedback.classList.remove('form-feedback--error');
+            feedback.textContent =
+              type === 'newsletter'
+                ? 'Thank you for subscribing. You will receive updates from APO Ministries.'
+                : 'Thank you for reaching out. Your message has been sent — our ministry team will respond shortly.';
+          }
+          form.reset();
+        } catch (err) {
+          if (feedback) {
+            feedback.classList.add('form-feedback--error');
+            feedback.textContent = err?.message || 'Unable to submit right now. Please try again.';
+          }
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
       });
     });
   }

@@ -3,3 +3,8 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+.env
+.env.local
+.env.*.local
+node_modules/
+.vercel/
