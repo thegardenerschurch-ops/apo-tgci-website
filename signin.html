@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Member Sign In — APO Ministries</title>
-  <meta name="description" content="Sign in or create your member account for APO Ministries and The Gardener's Church International (TGCI).">
+  <meta name="description" content="Sign in or create your member account for APO Ministries and The Gardener's Church International using Email, Google, or a Passkey.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
@@ -74,81 +74,127 @@
             </p>
           </div>
 
-          <!-- Right Sign In / Register Card -->
+          <!-- Right Sign In / Create Account / Member Security Card -->
           <div class="auth-card fade-up" data-auth-portal>
             <div class="auth-tabs" role="tablist">
               <button type="button" class="auth-tab is-active" data-auth-tab="signin" role="tab" aria-selected="true">Sign In</button>
               <button type="button" class="auth-tab" data-auth-tab="register" role="tab" aria-selected="false">Create Account</button>
             </div>
 
-            <!-- Sign In Form -->
-            <form class="editorial-form" data-auth-panel="signin" data-auth-form="signin">
-              <div class="form-field">
-                <label for="signin-email">Email Address</label>
-                <input id="signin-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
-              </div>
+            <!-- SIGN IN PANEL (Google + Passkey + Email) -->
+            <div data-auth-panel="signin">
+              <div class="auth-providers">
+                <button type="button" class="auth-provider-btn" data-google-auth>
+                  <svg class="auth-provider-btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.56-5.15 3.56-8.65z"/>
+                    <path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.95-2.91l-3.87-3c-1.08.72-2.46 1.15-4.08 1.15-3.14 0-5.8-2.12-6.75-4.97H1.25v3.1A12 12 0 0 0 12 24z"/>
+                    <path fill="#FBBC05" d="M5.25 14.27a7.21 7.21 0 0 1 0-4.54v-3.1H1.25a12 12 0 0 0 0 10.74l4-3.1z"/>
+                    <path fill="#EA4335" d="M12 4.76c1.76 0 3.35.61 4.6 1.8l3.44-3.44C17.95 1.19 15.23 0 12 0A12 12 0 0 0 1.25 6.63l4 3.1C6.2 6.88 8.86 4.76 12 4.76z"/>
+                  </svg>
+                  <span data-btn-label>Continue with Google</span>
+                </button>
 
-              <div class="form-field">
-                <label for="signin-password">Password</label>
-                <div class="auth-password-wrap">
-                  <input id="signin-password" name="password" type="password" required autocomplete="current-password" placeholder="Enter your password">
-                  <button type="button" class="auth-toggle-pw" data-toggle-password>Show</button>
-                </div>
-              </div>
-
-              <div class="auth-row-meta">
-                <label class="auth-check">
-                  <input type="checkbox" name="remember" checked>
-                  <span>Keep me signed in</span>
-                </label>
-                <a href="#" class="animated-link" data-forgot-trigger style="color: var(--accent-deep);">Forgot password?</a>
-              </div>
-
-              <div class="auth-actions">
-                <button type="submit" class="circle-button">
-                  <span class="circle-button__ink" aria-hidden="true"></span>
-                  <span class="circle-button__label">
-                    <span class="circle-button__text">Sign In</span>
-                    <span class="circle-button__text" aria-hidden="true">Sign In</span>
-                  </span>
+                <button type="button" class="auth-provider-btn auth-provider-btn--passkey" data-passkey-signin>
+                  <svg class="auth-provider-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="9.5" cy="7.5" r="4"/>
+                    <path d="M2.5 20.5a7 7 0 0 1 11.4-5.4"/>
+                    <circle cx="17.5" cy="14.5" r="2.5"/>
+                    <path d="M17.5 17v4.5M17.5 19.5h2.5"/>
+                  </svg>
+                  <span data-btn-label>Sign in with Passkey</span>
                 </button>
               </div>
-            </form>
 
-            <!-- Create Account Form -->
-            <form class="editorial-form" data-auth-panel="register" data-auth-form="register" hidden>
-              <div class="form-field">
-                <label for="reg-name">Full Name</label>
-                <input id="reg-name" name="name" type="text" required autocomplete="name" placeholder="Your full name">
-              </div>
+              <div class="auth-divider"><span>or sign in with email</span></div>
 
-              <div class="form-field">
-                <label for="reg-email">Email Address</label>
-                <input id="reg-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
-              </div>
-
-              <div class="form-field">
-                <label for="reg-password">Create Password</label>
-                <div class="auth-password-wrap">
-                  <input id="reg-password" name="password" type="password" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters">
-                  <button type="button" class="auth-toggle-pw" data-toggle-password>Show</button>
+              <form class="editorial-form" data-auth-form="signin">
+                <div class="form-field">
+                  <label for="signin-email">Email Address</label>
+                  <input id="signin-email" name="email" type="email" required autocomplete="email webauthn" placeholder="you@example.com">
                 </div>
-              </div>
 
-              <div class="auth-actions">
-                <button type="submit" class="circle-button">
-                  <span class="circle-button__ink" aria-hidden="true"></span>
-                  <span class="circle-button__label">
-                    <span class="circle-button__text">Join Portal</span>
-                    <span class="circle-button__text" aria-hidden="true">Join Portal</span>
-                  </span>
+                <div class="form-field">
+                  <label for="signin-password">Password</label>
+                  <div class="auth-password-wrap">
+                    <input id="signin-password" name="password" type="password" required autocomplete="current-password" placeholder="Enter your password">
+                    <button type="button" class="auth-toggle-pw" data-toggle-password>Show</button>
+                  </div>
+                </div>
+
+                <div class="auth-row-meta">
+                  <label class="auth-check">
+                    <input type="checkbox" name="remember" checked>
+                    <span>Keep me signed in</span>
+                  </label>
+                  <a href="#" class="animated-link" data-forgot-trigger style="color: var(--accent-deep);">Forgot password?</a>
+                </div>
+
+                <div class="auth-actions">
+                  <button type="submit" class="circle-button">
+                    <span class="circle-button__ink" aria-hidden="true"></span>
+                    <span class="circle-button__label">
+                      <span class="circle-button__text">Sign In</span>
+                      <span class="circle-button__text" aria-hidden="true">Sign In</span>
+                    </span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- CREATE ACCOUNT PANEL (Google + Email, then Passkey enrollment once signed in) -->
+            <div data-auth-panel="register" hidden>
+              <div class="auth-providers">
+                <button type="button" class="auth-provider-btn" data-google-auth>
+                  <svg class="auth-provider-btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.56-5.15 3.56-8.65z"/>
+                    <path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.95-2.91l-3.87-3c-1.08.72-2.46 1.15-4.08 1.15-3.14 0-5.8-2.12-6.75-4.97H1.25v3.1A12 12 0 0 0 12 24z"/>
+                    <path fill="#FBBC05" d="M5.25 14.27a7.21 7.21 0 0 1 0-4.54v-3.1H1.25a12 12 0 0 0 0 10.74l4-3.1z"/>
+                    <path fill="#EA4335" d="M12 4.76c1.76 0 3.35.61 4.6 1.8l3.44-3.44C17.95 1.19 15.23 0 12 0A12 12 0 0 0 1.25 6.63l4 3.1C6.2 6.88 8.86 4.76 12 4.76z"/>
+                  </svg>
+                  <span data-btn-label>Sign up with Google</span>
                 </button>
               </div>
-            </form>
 
-            <!-- Password Reset Form -->
+              <div class="auth-divider"><span>or create account with email</span></div>
+
+              <form class="editorial-form" data-auth-form="register">
+                <div class="form-field">
+                  <label for="reg-name">Full Name</label>
+                  <input id="reg-name" name="name" type="text" required autocomplete="name" placeholder="Your full name">
+                </div>
+
+                <div class="form-field">
+                  <label for="reg-email">Email Address</label>
+                  <input id="reg-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+                </div>
+
+                <div class="form-field">
+                  <label for="reg-password">Create Password</label>
+                  <div class="auth-password-wrap">
+                    <input id="reg-password" name="password" type="password" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters">
+                    <button type="button" class="auth-toggle-pw" data-toggle-password>Show</button>
+                  </div>
+                </div>
+
+                <p class="auth-passkey-note">
+                  Want passwordless biometric sign-in? Create your account above, then register a <strong>Passkey</strong> (Face ID, Touch ID, Windows Hello, or security key) inside your Member Portal.
+                </p>
+
+                <div class="auth-actions">
+                  <button type="submit" class="circle-button">
+                    <span class="circle-button__ink" aria-hidden="true"></span>
+                    <span class="circle-button__label">
+                      <span class="circle-button__text">Join Portal</span>
+                      <span class="circle-button__text" aria-hidden="true">Join Portal</span>
+                    </span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- PASSWORD RESET REQUEST PANEL -->
             <form class="editorial-form" data-auth-panel="reset" data-auth-form="reset" hidden>
-              <p class="editorial-card__text">Enter the email address associated with your APO Ministries member account and we will send you a reset link.</p>
+              <p class="editorial-card__text">Enter the email address associated with your APO Ministries member account and we will send you a password reset link.</p>
               <div class="form-field">
                 <label for="reset-email">Email Address</label>
                 <input id="reset-email" name="email" type="email" required placeholder="you@example.com">
@@ -160,13 +206,62 @@
               <p class="form-feedback" aria-live="polite"></p>
             </form>
 
-            <!-- Active Member Signed-In State -->
+            <!-- SET NEW PASSWORD PANEL (after clicking recovery email link) -->
+            <form class="editorial-form" data-auth-panel="update-password" data-auth-form="update-password" hidden>
+              <p class="editorial-card__text">Choose a new password for your APO Ministries account.</p>
+              <div class="form-field">
+                <label for="new-password">New Password</label>
+                <div class="auth-password-wrap">
+                  <input id="new-password" name="password" type="password" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters">
+                  <button type="button" class="auth-toggle-pw" data-toggle-password>Show</button>
+                </div>
+              </div>
+              <div class="auth-actions">
+                <button type="submit" class="btn-outline">Update Password &rarr;</button>
+              </div>
+              <p class="form-feedback" aria-live="polite"></p>
+            </form>
+
+            <!-- Global Auth Feedback -->
+            <p class="auth-global-feedback" data-auth-feedback aria-live="polite"></p>
+
+            <!-- ACTIVE SIGNED-IN MEMBER DASHBOARD & PASSKEY MANAGEMENT -->
             <div class="auth-member-card" data-member-panel hidden>
-              <span class="auth-member-badge">Signed in to APO Ministries</span>
-              <h2 class="editorial-card__title" data-member-name>Member</h2>
+              <div class="auth-member-head">
+                <div class="auth-member-avatar" data-member-avatar aria-hidden="true">M</div>
+                <div>
+                  <span class="auth-member-badge" data-member-provider>Signed in to APO Ministries</span>
+                  <h2 class="editorial-card__title" data-member-name>Member</h2>
+                </div>
+              </div>
+
               <p class="editorial-card__text">
-                Welcome back, <strong data-member-email></strong>. Explore worship releases in APO Music, upcoming TGCI gatherings, or send a prayer request anytime.
+                Welcome back, <strong data-member-email></strong>. Explore worship releases in APO Music, upcoming TGCI gatherings, or manage your device passkeys below.
               </p>
+
+              <!-- Passkey Enrollment & Management -->
+              <div class="passkey-box">
+                <h3 class="passkey-box__title">Passkeys &amp; Biometric Sign-In</h3>
+                <p class="passkey-box__desc">
+                  Register this device so you can sign in with Face ID, Touch ID, Windows Hello, or a hardware security key — no password needed.
+                </p>
+                <ul class="passkey-list" data-passkey-list>
+                  <li class="passkey-empty">Loading passkeys...</li>
+                </ul>
+                <div>
+                  <button type="button" class="auth-provider-btn auth-provider-btn--passkey" data-register-passkey>
+                    <svg class="auth-provider-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="9.5" cy="7.5" r="4"/>
+                      <path d="M2.5 20.5a7 7 0 0 1 11.4-5.4"/>
+                      <circle cx="17.5" cy="14.5" r="2.5"/>
+                      <path d="M17.5 17v4.5M17.5 19.5h2.5"/>
+                    </svg>
+                    <span data-btn-label>Register a Passkey on This Device</span>
+                  </button>
+                </div>
+                <p class="form-feedback" data-passkey-status aria-live="polite"></p>
+              </div>
+
               <div class="auth-member-links">
                 <a href="music.html" class="btn-outline">APO Music &rarr;</a>
                 <a href="tgci.html" class="btn-outline">TGCI Gatherings &rarr;</a>
@@ -217,6 +312,9 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js" defer></script>
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/auth.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
